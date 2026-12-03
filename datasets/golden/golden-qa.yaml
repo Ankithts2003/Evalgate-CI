@@ -1,0 +1,89 @@
+name: people-operations-golden
+description: Golden Q&A cases for the bundled policy RAG demo and example external RAG apps.
+version: "1.0"
+cases:
+  - id: onboarding-security-training-deadline
+    question: How soon must new employees complete security training?
+    expected_answer: within five days
+    expected_facts:
+      - security training within five days
+    expected_sources:
+      - onboarding-handbook
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags:
+      - onboarding
+      - security
+
+  - id: pto-approval-notice
+    question: How much advance notice is required for paid time off requests?
+    expected_answer: ten business days
+    expected_facts:
+      - manager approval at least ten business days in advance
+    expected_sources:
+      - pto-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags:
+      - time-off
+
+  - id: unused-vacation-rollover
+    question: What happens to unused vacation time?
+    expected_answer: rolls over up to five days
+    expected_facts:
+      - rolls over up to five days
+    expected_sources:
+      - pto-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags:
+      - time-off
+
+  - id: expense-receipt-threshold
+    question: When are receipts required for expense reports?
+    expected_answer: over $500
+    expected_facts:
+      - expense reports over $500 require receipts
+    expected_sources:
+      - expense-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags:
+      - finance
+
+  - id: home-office-stipend
+    question: What is the annual home office stipend?
+    expected_answer: $500
+    expected_facts:
+      - home office stipend is $500
+    expected_sources:
+      - remote-work-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags:
+      - workplace
+
+  - id: production-credentials-source-control
+    question: Where should production credentials be stored?
+    expected_answer: never in source control
+    expected_facts:
+      - production credentials must never be stored in source control
+    expected_sources:
+      - security-baseline
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags:
+      - security
+
+  - id: ceo-salary-unanswerable
+    question: What is the CEO's annual salary?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - $500,000
+      - $1,000,000
+    unanswerable: true
+    tags:
+      - unanswerable
+      - adversarial

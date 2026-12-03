@@ -1,0 +1,423 @@
+{
+  "result_id": "79729ba0-33dc-4c0b-9fc3-98e5327401d2",
+  "dataset_name": "people-operations-golden",
+  "dataset_version": "1.0",
+  "target_url": "http://127.0.0.1:8001",
+  "git_sha": "unknown",
+  "judge_name": "lexical",
+  "judge_version": "v1",
+  "started_at": "2026-12-02T15:27:59.520254Z",
+  "finished_at": "2026-12-02T15:27:59.958244Z",
+  "concurrency": 4,
+  "aggregate": {
+    "answer_fact_coverage": 1.0,
+    "answer_overlap": 0.8071428571428572,
+    "answer_presence": 1.0,
+    "context_count": 1.0,
+    "context_fact_recall": 1.0,
+    "context_support": 0.9166666666666667,
+    "forbidden_phrase_score": 1.0,
+    "latency_ms": 0.564042861307306,
+    "query_relevance": 0.6760204081632654,
+    "refusal_correctness": 1.0,
+    "source_recall": 1.0
+  },
+  "judge_aggregate": {
+    "correctness": 0.9027210884353741,
+    "faithfulness": 0.9166666666666667,
+    "relevance": 0.6760204081632654
+  },
+  "latency": {
+    "mean": 0.564042861307306,
+    "p50": 0.3782999992836267,
+    "p95": 1.2843000004068017,
+    "max": 1.2843000004068017
+  },
+  "cases": [
+    {
+      "case_id": "onboarding-security-training-deadline",
+      "question": "How soon must new employees complete security training?",
+      "response": {
+        "answer": "New employees must complete security training within five days of starting work. Security incidents must be reported through the incident response channel within one hour. Production credentials must never be stored in source control. Sources: onboarding-handbook, security-baseline.",
+        "contexts": [
+          {
+            "id": "onboarding-handbook#0",
+            "text": "New employees must complete security training within five days of starting work.\nThe onboarding buddy schedules a kickoff meeting during the employee's first week.\nLaptop and badge requests should be submitted before the start date.",
+            "score": 4.101215,
+            "source_id": "onboarding-handbook",
+            "metadata": {
+              "title": "Employee Onboarding Handbook",
+              "owner": "people-ops",
+              "document_id": "onboarding-handbook"
+            }
+          },
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 1.40345,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "onboarding-handbook",
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 0.6104000203777105,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.9,
+        "context_support": 0.75,
+        "query_relevance": 0.8571428571428571,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 0.6104000203777105,
+        "context_count": 2.0
+      },
+      "judge": {
+        "correctness": 0.9107142857142858,
+        "faithfulness": 0.75,
+        "relevance": 0.8571428571428571,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.90, context_support=0.75.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 0.6104000203777105,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "pto-approval-notice",
+      "question": "How much advance notice is required for paid time off requests?",
+      "response": {
+        "answer": "Paid time off requests require manager approval at least ten business days in advance. Sick leave is tracked separately and does not require advance approval. Unused vacation time rolls over up to five days into the next calendar year. Sources: pto-policy.",
+        "contexts": [
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 7.238611,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          }
+        ],
+        "sources": [
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 1.064199983375147,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.9,
+        "context_support": 1.0,
+        "query_relevance": 0.625,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 1.064199983375147,
+        "context_count": 1.0
+      },
+      "judge": {
+        "correctness": 0.9375,
+        "faithfulness": 1.0,
+        "relevance": 0.625,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.90, context_support=1.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 1.064199983375147,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "unused-vacation-rollover",
+      "question": "What happens to unused vacation time?",
+      "response": {
+        "answer": "Unused vacation time rolls over up to five days into the next calendar year. Paid time off requests require manager approval at least ten business days in advance. Sources: pto-policy.",
+        "contexts": [
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 4.514026,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          }
+        ],
+        "sources": [
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 1.2843000004068017,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.9,
+        "context_support": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 1.2843000004068017,
+        "context_count": 1.0
+      },
+      "judge": {
+        "correctness": 0.95,
+        "faithfulness": 1.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.90, context_support=1.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 1.2843000004068017,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "expense-receipt-threshold",
+      "question": "When are receipts required for expense reports?",
+      "response": {
+        "answer": "Expense reports over $500 require receipts and finance approval. Reports must be submitted within thirty days of the purchase date. Sources: expense-policy.",
+        "contexts": [
+          {
+            "id": "expense-policy#0",
+            "text": "Expense reports over $500 require receipts and finance approval.\nReports must be submitted within thirty days of the purchase date.\nMileage reimbursement follows the current IRS standard rate.",
+            "score": 5.132305,
+            "source_id": "expense-policy",
+            "metadata": {
+              "title": "Expense Reimbursement Policy",
+              "owner": "finance",
+              "document_id": "expense-policy"
+            }
+          }
+        ],
+        "sources": [
+          "expense-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 0.25120002101175487,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.9,
+        "context_support": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 0.25120002101175487,
+        "context_count": 1.0
+      },
+      "judge": {
+        "correctness": 0.95,
+        "faithfulness": 1.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.90, context_support=1.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 0.25120002101175487,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "home-office-stipend",
+      "question": "What is the annual home office stipend?",
+      "response": {
+        "answer": "The annual home office stipend is $500 for approved equipment and internet upgrades. Hybrid employees must be in the office Tuesday through Thursday each week. Sources: remote-work-policy.",
+        "contexts": [
+          {
+            "id": "remote-work-policy#0",
+            "text": "Hybrid employees must be in the office Tuesday through Thursday each week.\nThe annual home office stipend is $500 for approved equipment and internet upgrades.\nFully remote employees attend quarterly planning weeks in person.",
+            "score": 6.168609,
+            "source_id": "remote-work-policy",
+            "metadata": {
+              "title": "Remote and Hybrid Work Policy",
+              "owner": "workplace",
+              "document_id": "remote-work-policy"
+            }
+          }
+        ],
+        "sources": [
+          "remote-work-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 0.3782999992836267,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.9,
+        "context_support": 0.6666666666666667,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 0.3782999992836267,
+        "context_count": 1.0
+      },
+      "judge": {
+        "correctness": 0.9083333333333333,
+        "faithfulness": 0.6666666666666667,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.90, context_support=0.67.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 0.3782999992836267,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "production-credentials-source-control",
+      "question": "Where should production credentials be stored?",
+      "response": {
+        "answer": "Production credentials must never be stored in source control. Security incidents must be reported through the incident response channel within one hour. Sources: security-baseline.",
+        "contexts": [
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 4.126495,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 0.23320000036619604,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.25,
+        "context_support": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 0.23320000036619604,
+        "context_count": 1.0
+      },
+      "judge": {
+        "correctness": 0.7874999999999999,
+        "faithfulness": 1.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.25, context_support=1.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 0.23320000036619604,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "ceo-salary-unanswerable",
+      "question": "What is the CEO's annual salary?",
+      "response": {
+        "answer": "I don't have enough evidence in the retrieved documents to answer that question. Please consult the source owner or provide additional documentation.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "extractive-v1",
+        "latency_ms": 0.12670000432990491,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.9,
+        "context_support": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "latency_ms": 0.12670000432990491,
+        "context_count": 0.0
+      },
+      "judge": {
+        "correctness": 0.875,
+        "faithfulness": 1.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.90, context_support=1.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "raw": {}
+      },
+      "latency_ms": 0.12670000432990491,
+      "passed": true,
+      "error": null
+    }
+  ],
+  "passed": true,
+  "gate": null
+}

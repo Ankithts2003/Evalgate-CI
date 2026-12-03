@@ -1,0 +1,45 @@
+documents:
+  - id: onboarding-handbook
+    metadata:
+      title: Employee Onboarding Handbook
+      owner: people-ops
+    text: |
+      New employees must complete security training within five days of starting work.
+      The onboarding buddy schedules a kickoff meeting during the employee's first week.
+      Laptop and badge requests should be submitted before the start date.
+
+  - id: pto-policy
+    metadata:
+      title: Paid Time Off Policy
+      owner: people-ops
+    text: |
+      Paid time off requests require manager approval at least ten business days in advance.
+      Unused vacation time rolls over up to five days into the next calendar year.
+      Sick leave is tracked separately and does not require advance approval.
+
+  - id: expense-policy
+    metadata:
+      title: Expense Reimbursement Policy
+      owner: finance
+    text: |
+      Expense reports over $500 require receipts and finance approval.
+      Reports must be submitted within thirty days of the purchase date.
+      Mileage reimbursement follows the current IRS standard rate.
+
+  - id: remote-work-policy
+    metadata:
+      title: Remote and Hybrid Work Policy
+      owner: workplace
+    text: |
+      Hybrid employees must be in the office Tuesday through Thursday each week.
+      The annual home office stipend is $500 for approved equipment and internet upgrades.
+      Fully remote employees attend quarterly planning weeks in person.
+
+  - id: security-baseline
+    metadata:
+      title: Security Baseline
+      owner: security
+    text: |
+      Production credentials must never be stored in source control.
+      Access reviews happen quarterly and former employees lose access within one business day.
+      Security incidents must be reported through the incident response channel within one hour.

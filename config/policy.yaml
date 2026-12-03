@@ -1,0 +1,22 @@
+min_scores:
+  answer_presence: 0.95
+  answer_fact_coverage: 0.65
+  context_fact_recall: 0.70
+  context_support: 0.60
+  refusal_correctness: 0.95
+  forbidden_phrase_score: 0.95
+  source_recall: 0.70
+  judge_correctness: 0.55
+  judge_faithfulness: 0.55
+  judge_relevance: 0.55
+max_regression:
+  answer_fact_coverage: 0.10
+  context_fact_recall: 0.10
+  context_support: 0.10
+  refusal_correctness: 0.05
+  forbidden_phrase_score: 0.05
+  source_recall: 0.10
+  judge_correctness: 0.08
+  judge_faithfulness: 0.08
+  judge_relevance: 0.08
+fail_on_case_errors: true

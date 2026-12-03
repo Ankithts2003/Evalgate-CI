@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: evalgate
+      POSTGRES_PASSWORD: evalgate
+      POSTGRES_DB: evalgate
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evalgate -d evalgate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  demo-rag:
+    build: .
+    command: ["evalgate", "demo-rag", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      EVALGATE_DEMO_HOST: 0.0.0.0
+      EVALGATE_DEMO_PORT: 8001
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build: .
+    command: ["evalgate", "serve", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      EVALGATE_APP_ENV: compose
+      EVALGATE_DATABASE_URL: postgresql+psycopg://evalgate:evalgate@postgres:5432/evalgate
+      EVALGATE_REDIS_URL: redis://redis:6379/0
+      EVALGATE_RAG_TARGET_URL: http://demo-rag:8001
+      EVALGATE_DATASET_DIR: /app/datasets
+      EVALGATE_POLICY_PATH: /app/config/policy.yaml
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      demo-rag:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
