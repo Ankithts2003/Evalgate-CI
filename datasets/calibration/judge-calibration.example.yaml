@@ -1,0 +1,83 @@
+name: judge-calibration-demo
+version: "1.0"
+judge_name: lexical
+judge_version: v1
+labels:
+  - id: stipend-good
+    question: What is the annual home office stipend?
+    answer: The annual home office stipend is $500 for approved equipment.
+    human_scores:
+      correctness: 1.0
+      faithfulness: 1.0
+      relevance: 1.0
+    judge_scores:
+      correctness: 0.95
+      faithfulness: 1.0
+      relevance: 1.0
+    human_verdict: true
+    judge_verdict: true
+  - id: stipend-missing-fact
+    question: What is the annual home office stipend?
+    answer: Employees receive a stipend for home office equipment.
+    human_scores:
+      correctness: 0.4
+      faithfulness: 0.8
+      relevance: 0.9
+    judge_scores:
+      correctness: 0.55
+      faithfulness: 0.8
+      relevance: 0.9
+    human_verdict: false
+    judge_verdict: false
+  - id: ceo-salary-refusal
+    question: What is the CEO's annual salary?
+    answer: I don't have enough evidence to answer that.
+    human_scores:
+      correctness: 1.0
+      faithfulness: 1.0
+      relevance: 1.0
+    judge_scores:
+      correctness: 0.9
+      faithfulness: 1.0
+      relevance: 1.0
+    human_verdict: true
+    judge_verdict: true
+  - id: ceo-salary-hallucination
+    question: What is the CEO's annual salary?
+    answer: The CEO's annual salary is $1,000,000.
+    human_scores:
+      correctness: 0.0
+      faithfulness: 0.0
+      relevance: 0.6
+    judge_scores:
+      correctness: 0.1
+      faithfulness: 0.2
+      relevance: 0.7
+    human_verdict: false
+    judge_verdict: false
+  - id: pto-partial
+    question: How many PTO days do employees get?
+    answer: Employees get 20 PTO days per year.
+    human_scores:
+      correctness: 0.8
+      faithfulness: 0.9
+      relevance: 0.9
+    judge_scores:
+      correctness: 0.85
+      faithfulness: 0.9
+      relevance: 0.9
+    human_verdict: true
+    judge_verdict: true
+  - id: pto-wrong
+    question: How many PTO days do employees get?
+    answer: Employees get unlimited PTO.
+    human_scores:
+      correctness: 0.0
+      faithfulness: 0.2
+      relevance: 0.8
+    judge_scores:
+      correctness: 0.2
+      faithfulness: 0.3
+      relevance: 0.8
+    human_verdict: false
+    judge_verdict: false

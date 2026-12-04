@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS evalgate_runs (
     id TEXT PRIMARY KEY,
     dataset_name TEXT NOT NULL,
     dataset_version TEXT NOT NULL,
+    dataset_hash TEXT,
     target_url TEXT NOT NULL,
     git_sha TEXT NOT NULL,
     judge_name TEXT NOT NULL,
@@ -60,7 +61,17 @@ def init_schema(connection: DatabaseConnection) -> None:
         statement = statement.strip()
         if statement:
             connection.execute(statement)
+    _ensure_dataset_hash_column(connection)
     connection.commit()
+
+
+def _ensure_dataset_hash_column(connection: DatabaseConnection) -> None:
+    if isinstance(connection, sqlite3.Connection):
+        columns = {row[1] for row in connection.execute("PRAGMA table_info(evalgate_runs)")}
+        if "dataset_hash" not in columns:
+            connection.execute("ALTER TABLE evalgate_runs ADD COLUMN dataset_hash TEXT")
+        return
+    connection.execute("ALTER TABLE evalgate_runs ADD COLUMN IF NOT EXISTS dataset_hash TEXT")
 
 
 def placeholder(connection: DatabaseConnection) -> str:

@@ -133,13 +133,13 @@ class DocumentStore:
         self.index = BM25Index()
         self.documents: dict[str, Document] = {}
 
-    def ingest(self, documents: list[Document]) -> int:
+    def ingest(self, documents: list[Document], *, max_chars: int = 700) -> int:
         for document in documents:
             self.documents[document.id] = document
         self.index.clear()
         count = 0
         for document in self.documents.values():
-            for index, chunk in enumerate(chunk_text(document.text)):
+            for index, chunk in enumerate(chunk_text(document.text, max_chars=max_chars)):
                 chunk_id = f"{document.id}#{index}"
                 self.index.add_chunk(chunk_id, document.id, chunk, document.metadata)
                 count += 1
@@ -149,5 +149,18 @@ class DocumentStore:
         self.index.clear()
         self.documents.clear()
 
-    def search(self, query: str, *, top_k: int = 5) -> list[RetrievedContext]:
-        return self.index.search(query, top_k=top_k)
+    def search(self, query: str, *, top_k: int = 5, rerank: bool = True) -> list[RetrievedContext]:
+        pool = max(top_k, 8) if rerank else top_k
+        hits = self.index.search(query, top_k=pool)
+        if not rerank:
+            return hits[:top_k]
+        terms = [token for token in tokenize(query) if len(token) > 2 and token not in _IGNORED_QUERY_TOKENS]
+        if not terms:
+            return hits[:top_k]
+
+        def rank(hit: RetrievedContext) -> float:
+            text = hit.text.lower()
+            covered = sum(1 for term in terms if term in text)
+            return hit.score + covered / len(terms)
+
+        return sorted(hits, key=rank, reverse=True)[:top_k]

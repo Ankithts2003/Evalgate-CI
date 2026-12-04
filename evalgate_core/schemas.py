@@ -3,14 +3,22 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+class UsageMetadata(StrictModel):
+    prompt_tokens: int | None = Field(default=None, ge=0)
+    completion_tokens: int | None = Field(default=None, ge=0)
+    total_tokens: int | None = Field(default=None, ge=0)
+    cost_usd: float | None = Field(default=None, ge=0.0)
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class RetrievedContext(StrictModel):
@@ -22,12 +30,15 @@ class RetrievedContext(StrictModel):
 
 
 class RagResponse(StrictModel):
+    model_config = ConfigDict(extra="allow")
+
     answer: str = ""
     contexts: list[RetrievedContext] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=list)
     model_version: str | None = None
     prompt_version: str | None = None
     latency_ms: float | None = None
+    usage: UsageMetadata | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -37,6 +48,12 @@ class QueryRequest(StrictModel):
     model_version: str | None = None
     prompt_version: str | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class RubricCriterion(StrictModel):
+    id: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    weight: float = Field(default=1.0, gt=0.0)
 
 
 class DatasetCase(StrictModel):
@@ -49,6 +66,8 @@ class DatasetCase(StrictModel):
     tags: list[str] = Field(default_factory=list)
     params: dict[str, Any] = Field(default_factory=dict)
     unanswerable: bool = False
+    expected_format: str | None = None
+    rubric: list[RubricCriterion] = Field(default_factory=list)
 
     @property
     def is_unanswerable(self) -> bool:
@@ -77,12 +96,18 @@ class JudgeEvaluation(StrictModel):
     rationale: str = ""
     judge_name: str
     judge_version: str
+    rubric: dict[str, float] = Field(default_factory=dict)
+    rubric_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    usage: UsageMetadata | None = None
     raw: dict[str, Any] = Field(default_factory=dict)
 
 
 class CaseResult(StrictModel):
     case_id: str
     question: str
+    expected_answer: str | None = None
+    expected_facts: list[str] = Field(default_factory=list)
+    cluster: str | None = None
     response: RagResponse = Field(default_factory=RagResponse)
     metrics: dict[str, float] = Field(default_factory=dict)
     judge: JudgeEvaluation | None = None
@@ -96,18 +121,74 @@ class GateFailure(StrictModel):
     expected: str
     actual: float
     baseline: float | None = None
+    ci_low: float | None = None
+    ci_high: float | None = None
+    method: str | None = None
+
+
+class MetricComparison(StrictModel):
+    """Paired comparison used by the regression gate.
+
+    `drop` is baseline minus candidate. Positive means the candidate is worse.
+    With an interval, the verdict is fail when `ci_low` is above `allowance`,
+    pass when `ci_high` is below it, and inconclusive when the allowance sits
+    inside the interval. `significant` is true only for a fail.
+    """
+
+    metric: str
+    candidate: float
+    baseline: float
+    drop: float
+    allowance: float
+    n: int
+    method: str
+    significant: bool = False
+    verdict: Literal["pass", "fail", "inconclusive"] = "pass"
+    ci_low: float | None = None
+    ci_high: float | None = None
+    clusters: int | None = None
+    note: str | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _verdict_from_older_reports(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "verdict" not in data:
+            data = dict(data)
+            data["verdict"] = "fail" if data.get("significant") else "pass"
+        return data
+
+
+class CaseFlip(StrictModel):
+    case_id: str
+    question: str
+    baseline_passed: bool
+    candidate_passed: bool
+    direction: str
 
 
 class GateReport(StrictModel):
     passed: bool
+    status: Literal["pass", "fail", "inconclusive"] = "pass"
+    on_inconclusive: Literal["warn", "fail", "require_review"] = "warn"
     failures: list[GateFailure] = Field(default_factory=list)
     checked_metrics: list[str] = Field(default_factory=list)
+    comparisons: list[MetricComparison] = Field(default_factory=list)
+    flips: list[CaseFlip] = Field(default_factory=list)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _status_from_older_reports(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "status" not in data:
+            data = dict(data)
+            data["status"] = "pass" if data.get("passed", True) else "fail"
+        return data
 
 
 class EvaluationResult(StrictModel):
     result_id: str = Field(default_factory=lambda: str(uuid4()))
     dataset_name: str
     dataset_version: str
+    dataset_hash: str | None = None
     target_url: str
     git_sha: str = "unknown"
     judge_name: str = "none"
@@ -118,9 +199,12 @@ class EvaluationResult(StrictModel):
     aggregate: dict[str, float] = Field(default_factory=dict)
     judge_aggregate: dict[str, float] = Field(default_factory=dict)
     latency: dict[str, float] = Field(default_factory=dict)
+    usage: dict[str, float] = Field(default_factory=dict)
+    cost: dict[str, float] = Field(default_factory=dict)
     cases: list[CaseResult] = Field(default_factory=list)
     passed: bool = True
     gate: GateReport | None = None
+    baseline_result_id: str | None = None
 
     @property
     def failed_cases(self) -> list[CaseResult]:
@@ -131,6 +215,7 @@ class EvaluationRunSummary(StrictModel):
     id: str
     dataset_name: str
     dataset_version: str
+    dataset_hash: str | None = None
     target_url: str
     git_sha: str
     judge_name: str

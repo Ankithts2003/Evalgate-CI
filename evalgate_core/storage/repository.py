@@ -23,11 +23,19 @@ def _optional_datetime(value: Any) -> datetime | None:
     return _parse_datetime(value) if value else None
 
 
+def _row_value(row: Any, key: str, default: Any = None) -> Any:
+    keys = row.keys() if hasattr(row, "keys") else {}
+    if key not in keys:
+        return default
+    return row[key]
+
+
 def _summary(row: Any) -> EvaluationRunSummary:
     return EvaluationRunSummary(
         id=row["id"],
         dataset_name=row["dataset_name"],
         dataset_version=row["dataset_version"],
+        dataset_hash=_row_value(row, "dataset_hash"),
         target_url=row["target_url"],
         git_sha=row["git_sha"],
         judge_name=row["judge_name"],
@@ -44,6 +52,7 @@ def save_result(connection: DatabaseConnection, result: EvaluationResult) -> str
         result.result_id,
         result.dataset_name,
         result.dataset_version,
+        result.dataset_hash,
         result.target_url,
         result.git_sha,
         result.judge_name,
@@ -63,10 +72,10 @@ def _insert_sql(connection: DatabaseConnection) -> str:
     mark = placeholder(connection)
     return f"""
         INSERT INTO evalgate_runs (
-            id, dataset_name, dataset_version, target_url, git_sha,
+            id, dataset_name, dataset_version, dataset_hash, target_url, git_sha,
             judge_name, judge_version, status, aggregate_json, report_json,
             created_at, finished_at
-        ) VALUES ({", ".join([mark] * 12)})
+        ) VALUES ({", ".join([mark] * 13)})
     """
 
 
@@ -90,7 +99,7 @@ def list_runs(
     params.append(limit)
     rows = connection.execute(
         f"""
-        SELECT id, dataset_name, dataset_version, target_url, git_sha,
+        SELECT id, dataset_name, dataset_version, dataset_hash, target_url, git_sha,
                judge_name, judge_version, status, created_at, finished_at
         FROM evalgate_runs
         {where}
@@ -117,11 +126,15 @@ def get_latest_run(
     *,
     dataset_name: str,
     dataset_version: str,
+    dataset_hash: str | None = None,
     exclude_id: str | None = None,
 ) -> EvaluationResult | None:
     mark = placeholder(connection)
     clauses = [f"dataset_name = {mark}", f"dataset_version = {mark}"]
     params: list[Any] = [dataset_name, dataset_version]
+    if dataset_hash:
+        clauses.append(f"dataset_hash = {mark}")
+        params.append(dataset_hash)
     if exclude_id:
         clauses.append(f"id != {mark}")
         params.append(exclude_id)

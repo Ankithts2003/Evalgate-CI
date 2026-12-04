@@ -1,0 +1,61 @@
+{
+  "dataset_name": "demo-rag-lexical-judge",
+  "dataset_version": "1.0",
+  "judge_name": "lexical",
+  "judge_version": "v1",
+  "created_at": "2026-12-04T10:51:06.551089Z",
+  "n_labels": 80,
+  "score_agreements": [
+    {
+      "metric": "correctness",
+      "n": 80,
+      "mae": 0.07433624999999998,
+      "rmse": 0.08329586199205817,
+      "within_tolerance": 0.825,
+      "rounded_agreement": 0.2875,
+      "pearson": 0.9939629275217587,
+      "spearman": 0.694349031270581,
+      "mean_human": 0.8,
+      "mean_judge": 0.7592662500000003
+    },
+    {
+      "metric": "faithfulness",
+      "n": 80,
+      "mae": 0.0552075,
+      "rmse": 0.12039922030478437,
+      "within_tolerance": 0.7875,
+      "rounded_agreement": 0.7875,
+      "pearson": 0.9635643552424605,
+      "spearman": 0.7831537139057634,
+      "mean_human": 0.8,
+      "mean_judge": 0.7447925
+    },
+    {
+      "metric": "relevance",
+      "n": 80,
+      "mae": 0.37863875,
+      "rmse": 0.5166851061091271,
+      "within_tolerance": 0.2,
+      "rounded_agreement": 0.2,
+      "pearson": -0.11414849719555611,
+      "spearman": -0.02123971724993947,
+      "mean_human": 0.8,
+      "mean_judge": 0.74487375
+    }
+  ],
+  "verdict_agreement": {
+    "n": 80,
+    "accuracy": 0.975,
+    "cohens_kappa": 0.9253731343283581,
+    "true_positives": 62,
+    "false_positives": 0,
+    "true_negatives": 16,
+    "false_negatives": 2
+  },
+  "notes": [
+    "Scores are rubric labels on live demo-RAG answers, not copies of the judge.",
+    "Correctness is exact fact-substring coverage. Faithfulness is the share of answer sentences found in retrieved context. Relevance is question-term overlap.",
+    "Sixteen answerable outputs were replaced with a non-answer so the negative class is real.",
+    "This calibrates the lexical judge. It does not transfer to an LLM judge."
+  ]
+}

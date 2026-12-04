@@ -38,7 +38,7 @@ export function SectionHeader({
   );
 }
 
-export function Badge({ tone, children }: { tone: "pass" | "fail" | "check" | "error" | "info"; children: ReactNode }) {
+export function Badge({ tone, children }: { tone: "pass" | "fail" | "check" | "error" | "info" | "warn"; children: ReactNode }) {
   return <span className={`badge ${tone}`}>{children}</span>;
 }
 

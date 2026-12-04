@@ -50,3 +50,6 @@ async def test_runner_against_demo_rag() -> None:
     assert result.aggregate["answer_fact_coverage"] >= 0.5
     assert result.aggregate["refusal_correctness"] == 1.0
     assert result.judge_aggregate["correctness"] > 0
+    assert result.dataset_hash is not None
+    assert "total_tokens" in result.usage
+    assert "total_cost_usd" in result.cost

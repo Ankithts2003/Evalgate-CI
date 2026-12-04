@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     rag_target_url: str = "http://127.0.0.1:8001"
     rag_query_path: str = "/query"
     request_timeout_seconds: float = 30.0
+    rag_input_price_per_1m: float = 0.0
+    rag_output_price_per_1m: float = 0.0
 
     dataset_dir: str = "datasets"
     default_dataset: str = "golden/golden-qa.yaml"
@@ -38,8 +40,11 @@ class Settings(BaseSettings):
     judge_base_url: str = "https://api.openai.com/v1"
     judge_model: str = "gpt-4o-mini"
     judge_temperature: float = 0.0
+    judge_samples: int = 1
     judge_timeout_seconds: float = 60.0
     judge_cache_ttl_seconds: int = 60 * 60 * 24 * 7
+    judge_input_price_per_1m: float = 0.0
+    judge_output_price_per_1m: float = 0.0
 
     concurrency: int = 4
 

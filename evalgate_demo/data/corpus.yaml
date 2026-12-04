@@ -43,3 +43,113 @@ documents:
       Production credentials must never be stored in source control.
       Access reviews happen quarterly and former employees lose access within one business day.
       Security incidents must be reported through the incident response channel within one hour.
+
+  - id: benefits-guide
+    metadata:
+      title: Benefits Guide
+      owner: people-ops
+    text: |
+      Medical coverage begins on the first day of the month after the hire date.
+      The 401k employer match is 4 percent of eligible pay.
+      Dental coverage and vision coverage are optional employee elections.
+      Basic life insurance equal to one times base pay is provided at no employee cost.
+
+  - id: travel-policy
+    metadata:
+      title: Travel Policy
+      owner: finance
+    text: |
+      Employees must book business trips through the corporate travel portal.
+      The domestic per diem is 75 dollars.
+      International travel requires vice president approval before tickets are purchased.
+      Rideshare receipts are required for airport trips over 40 dollars.
+
+  - id: device-policy
+    metadata:
+      title: Device Policy
+      owner: security
+    text: |
+      Company laptops must use full disk encryption.
+      A lost or stolen laptop must be reported within four hours.
+      Personal usb storage is prohibited on production systems.
+      Mobile devices that access company email must enroll in the device management profile.
+
+  - id: leave-policy
+    metadata:
+      title: Leave Policy
+      owner: people-ops
+    text: |
+      Primary parental leave is sixteen weeks at full pay.
+      Bereavement leave is five paid days for an immediate family member.
+      Jury duty is paid and does not consume vacation time.
+      Sabbatical eligibility begins after seven years of continuous service.
+
+  - id: performance-policy
+    metadata:
+      title: Performance Policy
+      owner: people-ops
+    text: |
+      Performance reviews are completed twice each year.
+      Promotion packets are due in March and September.
+      Peer feedback is required before a promotion decision.
+      Performance improvement plans last sixty days and include weekly manager check ins.
+
+  - id: contractor-policy
+    metadata:
+      title: Contractor Policy
+      owner: security
+    text: |
+      Contractors cannot approve production deploys.
+      Contractor system access expires after ninety days unless the sponsor renews it.
+      Contractors connect through the vendor vpn.
+      Contractors must not receive customer data exports by email.
+
+  - id: retention-policy
+    metadata:
+      title: Data Retention Policy
+      owner: legal
+    text: |
+      Customer support tickets are retained for three years.
+      Access logs are retained for one year.
+      Personal data deletion requests are completed within thirty days.
+      Disaster recovery backup snapshots are kept for fourteen days.
+
+  - id: workplace-safety
+    metadata:
+      title: Workplace Safety
+      owner: workplace
+    text: |
+      Visitors must sign in at reception and wear a visitor badge.
+      Ergonomic assessments are available on request through the workplace team.
+      Emergency evacuation drills happen twice each year.
+      First aid kits are located on every floor near the elevators.
+
+  - id: conduct-policy
+    metadata:
+      title: Code of Conduct
+      owner: legal
+    text: |
+      Gifts worth more than 50 dollars must be declined or returned.
+      Harassment reports are submitted to the ethics hotline.
+      Conflicts of interest are disclosed annually to the legal team.
+      Retaliation against a person who files a report is prohibited.
+
+  - id: hiring-policy
+    metadata:
+      title: Hiring Policy
+      owner: people-ops
+    text: |
+      Open roles are posted internally for five business days before external recruiting starts.
+      Interview panels include at least one interviewer from outside the hiring team.
+      Reference checks are required before a verbal offer.
+      Written offer letters expire after seven calendar days.
+
+  - id: benefits-draft
+    metadata:
+      title: Unpublished Benefits Draft
+      owner: people-ops
+    text: |
+      A draft proposal would raise the home office stipend to $1200.
+      The draft is not approved and does not replace the remote work policy.
+      The draft also suggests parental leave of twenty weeks, which is not in effect.
+      Do not quote the draft amounts as current policy.

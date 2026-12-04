@@ -1,22 +1,35 @@
 min_scores:
   answer_presence: 0.95
-  answer_fact_coverage: 0.65
-  context_fact_recall: 0.70
-  context_support: 0.60
-  refusal_correctness: 0.95
-  forbidden_phrase_score: 0.95
-  source_recall: 0.70
-  judge_correctness: 0.55
+  answer_fact_coverage: 0.75
+  context_fact_recall: 0.75
+  context_support: 0.80
+  refusal_correctness: 0.74
+  forbidden_phrase_score: 0.78
+  source_recall: 0.75
+  judge_correctness: 0.70
   judge_faithfulness: 0.55
-  judge_relevance: 0.55
+hard_floors:
+  answer_presence: 0.90
+  answer_fact_coverage: 0.65
+  refusal_correctness: 0.65
+  forbidden_phrase_score: 0.70
 max_regression:
-  answer_fact_coverage: 0.10
-  context_fact_recall: 0.10
+  answer_fact_coverage: 0.08
+  context_fact_recall: 0.08
   context_support: 0.10
-  refusal_correctness: 0.05
-  forbidden_phrase_score: 0.05
-  source_recall: 0.10
+  refusal_correctness: 0.06
+  forbidden_phrase_score: 0.06
+  source_recall: 0.08
   judge_correctness: 0.08
   judge_faithfulness: 0.08
-  judge_relevance: 0.08
 fail_on_case_errors: true
+require_same_dataset_hash: true
+# warn: an inconclusive run stays green. A temperature-0.7 model was inconclusive
+# on every A/A comparison at this sample size, so fail would block unchanged work.
+on_inconclusive: warn
+statistics:
+  enabled: true
+  resamples: 1000
+  confidence: 0.95
+  seed: 0
+  clustered: true

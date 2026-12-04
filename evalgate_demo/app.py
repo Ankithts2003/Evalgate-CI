@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import time
 from contextlib import asynccontextmanager
 from typing import Any
@@ -35,6 +36,7 @@ def create_app() -> FastAPI:
         store = DocumentStore()
         store.ingest(load_seed_documents())
         app.state.store = store
+        app.state.small_store = None
         app.state.generator = ExtractiveAnswerGenerator()
         app.state.lock = asyncio.Lock()
         yield
@@ -58,13 +60,32 @@ def create_app() -> FastAPI:
     @app.post("/query", response_model=RagResponse)
     async def query(request: QueryRequest) -> RagResponse:
         started = time.perf_counter()
-        contexts = app.state.store.search(request.question, top_k=request.top_k)
+        degrade = str(request.metadata.get("degrade") or os.environ.get("EVALGATE_DEMO_DEGRADE") or "")
+        store = app.state.store
+        if degrade == "small-chunks":
+            if app.state.small_store is None:
+                small = DocumentStore()
+                small.ingest(load_seed_documents(), max_chars=180)
+                app.state.small_store = small
+            store = app.state.small_store
+        if degrade == "top-k-1":
+            top_k = 1
+        elif degrade == "top-k-3":
+            top_k = min(request.top_k, 3)
+        else:
+            top_k = request.top_k
+        contexts = store.search(request.question, top_k=top_k, rerank=degrade != "no-rerank")
+        if degrade == "weak-retriever":
+            contexts = []
         answer, model_version, prompt_version = app.state.generator.generate(
             question=request.question,
             contexts=contexts,
             model_version=request.model_version,
             prompt_version=request.prompt_version,
         )
+        if degrade == "weak-prompt":
+            answer = "Please refer to the employee handbook for details."
+            prompt_version = "weak-prompt-v1"
         latency_ms = (time.perf_counter() - started) * 1000
         sources = sorted(
             {
@@ -80,7 +101,12 @@ def create_app() -> FastAPI:
             model_version=model_version,
             prompt_version=prompt_version,
             latency_ms=latency_ms,
-            metadata={"retriever": "bm25", "top_k": request.top_k},
+            metadata={
+                "retriever": "bm25",
+                "top_k": top_k,
+                "rerank": degrade != "no-rerank",
+                "degrade": degrade,
+            },
         )
 
     @app.post("/reset")

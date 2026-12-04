@@ -4,7 +4,9 @@ import asyncio
 import os
 import time
 from datetime import UTC, datetime
+from typing import Any
 
+from evalgate_core.dataset import dataset_hash
 from evalgate_core.judge import JudgeProvider
 from evalgate_core.metrics import compute_metrics
 from evalgate_core.rag_client import RagClient
@@ -38,8 +40,55 @@ def _case_passed(case: DatasetCase, metrics: dict[str, float]) -> bool:
         metrics.get("answer_presence", 0.0) >= 1.0 or case.is_unanswerable,
         metrics.get("forbidden_phrase_score", 1.0) >= 1.0,
         metrics.get("refusal_correctness", 1.0) >= 1.0,
+        metrics.get("format_valid", 1.0) >= 1.0,
     ]
     return all(checks)
+
+
+def _add_usage(target: dict[str, float], usage: Any) -> None:
+    if usage is None:
+        return
+    for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        value = getattr(usage, key, None)
+        if value is not None:
+            target[key] = target.get(key, 0.0) + float(value)
+
+
+def _usage_totals(case_results: list[CaseResult]) -> tuple[dict[str, float], dict[str, float]]:
+    target_usage: dict[str, float] = {}
+    judge_usage: dict[str, float] = {}
+    target_cost = 0.0
+    judge_cost = 0.0
+    for result in case_results:
+        if result.error is not None:
+            continue
+        _add_usage(target_usage, result.response.usage)
+        _add_usage(judge_usage, result.judge.usage if result.judge else None)
+        if result.response.usage and result.response.usage.cost_usd is not None:
+            target_cost += result.response.usage.cost_usd
+        if result.judge and result.judge.usage and result.judge.usage.cost_usd is not None:
+            judge_cost += result.judge.usage.cost_usd
+
+    def totals(prefix: str, values: dict[str, float]) -> dict[str, float]:
+        return {f"{prefix}_{key}": values.get(key, 0.0) for key in (
+            "prompt_tokens",
+            "completion_tokens",
+            "total_tokens",
+        )}
+
+    usage = {
+        **totals("target", target_usage),
+        **totals("judge", judge_usage),
+        "total_prompt_tokens": target_usage.get("prompt_tokens", 0.0) + judge_usage.get("prompt_tokens", 0.0),
+        "total_completion_tokens": target_usage.get("completion_tokens", 0.0) + judge_usage.get("completion_tokens", 0.0),
+        "total_tokens": target_usage.get("total_tokens", 0.0) + judge_usage.get("total_tokens", 0.0),
+    }
+    cost = {
+        "target_cost_usd": target_cost,
+        "judge_cost_usd": judge_cost,
+        "total_cost_usd": target_cost + judge_cost,
+    }
+    return usage, cost
 
 
 class EvaluationRunner:
@@ -85,9 +134,21 @@ class EvaluationRunner:
                     judge_version=getattr(self.judge, "version", "unknown"),
                 )
 
+            if judge_eval is not None and judge_eval.rubric_score is not None:
+                metrics["rubric_score"] = judge_eval.rubric_score
+
+            if case.expected_sources:
+                cluster = case.expected_sources[0]
+            elif case.is_unanswerable:
+                cluster = f"unanswerable:{case.id}"
+            else:
+                cluster = case.id
             return CaseResult(
                 case_id=case.id,
                 question=case.question,
+                expected_answer=case.expected_answer,
+                expected_facts=list(case.expected_facts),
+                cluster=cluster,
                 response=response,
                 metrics=metrics,
                 judge=judge_eval,
@@ -113,11 +174,16 @@ class EvaluationRunner:
             "faithfulness": _mean([judge.faithfulness for judge in judge_names]),
             "relevance": _mean([judge.relevance for judge in judge_names]),
         } if judge_names else {}
+        rubric_scores = [judge.rubric_score for judge in judge_names if judge.rubric_score is not None]
+        if rubric_scores:
+            judge_aggregate["rubric_score"] = _mean(rubric_scores)
         latencies = [result.latency_ms for result in successful if result.latency_ms is not None]
+        usage, cost = _usage_totals(case_results)
 
         return EvaluationResult(
             dataset_name=dataset.name,
             dataset_version=dataset.version,
+            dataset_hash=dataset_hash(dataset),
             target_url=target_url,
             git_sha=_git_sha(),
             judge_name=getattr(self.judge, "name", "none"),
@@ -133,5 +199,7 @@ class EvaluationRunner:
                 "p95": _percentile(latencies, 95),
                 "max": max(latencies) if latencies else 0.0,
             },
+            usage=usage,
+            cost=cost,
             cases=list(case_results),
         )

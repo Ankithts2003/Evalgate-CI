@@ -411,6 +411,12 @@ select option {
   border-color: rgba(251, 113, 133, 0.4);
 }
 
+.badge.warn {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--warn);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
 .badge.info {
   background: rgba(99, 102, 241, 0.14);
   color: #c7d2fe;
@@ -551,6 +557,11 @@ tbody tr:hover {
   border-color: rgba(251, 113, 133, 0.32);
 }
 
+.gate-banner.inconclusive {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
 .gate-banner.none {
   background: rgba(148, 163, 184, 0.08);
   border-color: var(--border);
@@ -576,15 +587,89 @@ tbody tr:hover {
   color: var(--fail);
 }
 
+.gate-banner.inconclusive .gate-banner-icon {
+  background: rgba(251, 191, 36, 0.18);
+  color: var(--warn);
+}
+
 .gate-banner.none .gate-banner-icon {
   background: rgba(148, 163, 184, 0.16);
   color: var(--text-dim);
 }
 
 .gate-banner-title {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.view-tabs button[aria-selected="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+.case-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.case-toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.inspector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inspector h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --bg-soft: #eef2f8;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-solid: #ffffff;
+  --panel-hover: rgba(241, 245, 249, 0.95);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --text: #0f172a;
+  --text-dim: #334155;
+  --text-faint: #64748b;
+  --warn: #92400e;
+  --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] {
+  background: var(--bg);
 }
 
 .gate-banner-sub {

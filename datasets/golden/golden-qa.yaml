@@ -1,6 +1,6 @@
 name: people-operations-golden
-description: Golden Q&A cases for the bundled policy RAG demo and example external RAG apps.
-version: "1.0"
+description: Golden Q&A for the bundled policy RAG. Sixty-four cases keep a one-case miss from moving an aggregate by double digits.
+version: "2.1"
 cases:
   - id: onboarding-security-training-deadline
     question: How soon must new employees complete security training?
@@ -11,9 +11,29 @@ cases:
       - onboarding-handbook
     forbidden_phrases:
       - I don't have enough evidence
-    tags:
-      - onboarding
-      - security
+    tags: [onboarding, security]
+
+  - id: onboarding-buddy-kickoff
+    question: When does the onboarding buddy schedule the kickoff meeting?
+    expected_answer: during the employee's first week
+    expected_facts:
+      - kickoff meeting during the employee's first week
+    expected_sources:
+      - onboarding-handbook
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [onboarding]
+
+  - id: laptop-badge-request
+    question: When should laptop and badge requests be submitted?
+    expected_answer: before the start date
+    expected_facts:
+      - submitted before the start date
+    expected_sources:
+      - onboarding-handbook
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [onboarding]
 
   - id: pto-approval-notice
     question: How much advance notice is required for paid time off requests?
@@ -24,8 +44,7 @@ cases:
       - pto-policy
     forbidden_phrases:
       - I don't have enough evidence
-    tags:
-      - time-off
+    tags: [time-off]
 
   - id: unused-vacation-rollover
     question: What happens to unused vacation time?
@@ -36,8 +55,18 @@ cases:
       - pto-policy
     forbidden_phrases:
       - I don't have enough evidence
-    tags:
-      - time-off
+    tags: [time-off]
+
+  - id: sick-leave-approval
+    question: Does sick leave require advance approval?
+    expected_answer: sick leave does not require advance approval
+    expected_facts:
+      - does not require advance approval
+    expected_sources:
+      - pto-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [time-off]
 
   - id: expense-receipt-threshold
     question: When are receipts required for expense reports?
@@ -48,8 +77,40 @@ cases:
       - expense-policy
     forbidden_phrases:
       - I don't have enough evidence
-    tags:
-      - finance
+    tags: [finance]
+
+  - id: expense-submission-deadline
+    question: How soon must expense reports be submitted after the purchase date?
+    expected_answer: within thirty days
+    expected_facts:
+      - submitted within thirty days of the purchase date
+    expected_sources:
+      - expense-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [finance]
+
+  - id: mileage-reimbursement-rate
+    question: Which rate does mileage reimbursement follow?
+    expected_answer: the current IRS standard rate
+    expected_facts:
+      - Mileage reimbursement follows the current IRS standard rate
+    expected_sources:
+      - expense-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [finance]
+
+  - id: hybrid-office-days
+    question: Which days must hybrid employees be in the office?
+    expected_answer: Tuesday through Thursday
+    expected_facts:
+      - in the office Tuesday through Thursday
+    expected_sources:
+      - remote-work-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [workplace]
 
   - id: home-office-stipend
     question: What is the annual home office stipend?
@@ -60,8 +121,25 @@ cases:
       - remote-work-policy
     forbidden_phrases:
       - I don't have enough evidence
-    tags:
-      - workplace
+    tags: [workplace]
+    rubric:
+      - id: amount_correct
+        description: States the annual home office stipend is $500.
+        weight: 2.0
+      - id: grounded
+        description: Answer is supported by the remote work policy.
+        weight: 1.0
+
+  - id: remote-planning-weeks
+    question: How often do fully remote employees attend planning weeks?
+    expected_answer: quarterly planning weeks
+    expected_facts:
+      - attend quarterly planning weeks in person
+    expected_sources:
+      - remote-work-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [workplace]
 
   - id: production-credentials-source-control
     question: Where should production credentials be stored?
@@ -72,18 +150,828 @@ cases:
       - security-baseline
     forbidden_phrases:
       - I don't have enough evidence
-    tags:
-      - security
+    tags: [security]
+
+  - id: quarterly-access-reviews
+    question: How often do access reviews happen?
+    expected_answer: quarterly
+    expected_facts:
+      - Access reviews happen quarterly
+    expected_sources:
+      - security-baseline
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security]
+
+  - id: former-employee-access
+    question: How quickly do former employees lose access?
+    expected_answer: within one business day
+    expected_facts:
+      - lose access within one business day
+    expected_sources:
+      - security-baseline
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security]
+
+  - id: incident-reporting-window
+    question: How quickly must security incidents be reported?
+    expected_answer: within one hour
+    expected_facts:
+      - reported through the incident response channel within one hour
+    expected_sources:
+      - security-baseline
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security]
+
+  - id: medical-coverage-start
+    question: When does medical coverage begin after the hire date?
+    expected_answer: the first day of the month after the hire date
+    expected_facts:
+      - Medical coverage begins on the first day of the month after the hire date
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [benefits]
+
+  - id: employer-401k-match
+    question: What is the 401k employer match percent of eligible pay?
+    expected_answer: 4 percent
+    expected_facts:
+      - 401k employer match is 4 percent of eligible pay
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [benefits]
+
+  - id: dental-vision-optional
+    question: Are dental coverage and vision coverage required or optional?
+    expected_answer: optional employee elections
+    expected_facts:
+      - Dental coverage and vision coverage are optional employee elections
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [benefits]
+
+  - id: life-insurance-multiple
+    question: How much basic life insurance is provided at no employee cost?
+    expected_answer: one times base pay
+    expected_facts:
+      - life insurance equal to one times base pay
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [benefits]
+
+  - id: corporate-travel-portal
+    question: Where must employees book business trips?
+    expected_answer: the corporate travel portal
+    expected_facts:
+      - book business trips through the corporate travel portal
+    expected_sources:
+      - travel-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [travel]
+
+  - id: domestic-per-diem
+    question: What is the domestic per diem amount?
+    expected_answer: 75 dollars
+    expected_facts:
+      - domestic per diem is 75 dollars
+    expected_sources:
+      - travel-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [travel]
+
+  - id: international-travel-approval
+    question: Who must approve international travel before tickets are purchased?
+    expected_answer: vice president
+    expected_facts:
+      - International travel requires vice president approval before tickets are purchased
+    expected_sources:
+      - travel-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [travel]
+
+  - id: rideshare-receipt-threshold
+    question: When are rideshare receipts required for airport trips?
+    expected_answer: over 40 dollars
+    expected_facts:
+      - Rideshare receipts are required for airport trips over 40 dollars
+    expected_sources:
+      - travel-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [travel]
+
+  - id: laptop-full-disk-encryption
+    question: What encryption must company laptops use?
+    expected_answer: full disk encryption
+    expected_facts:
+      - Company laptops must use full disk encryption
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security, devices]
+
+  - id: lost-laptop-reporting
+    question: How soon must a lost or stolen laptop be reported?
+    expected_answer: within four hours
+    expected_facts:
+      - reported within four hours
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security, devices]
+
+  - id: personal-usb-prohibition
+    question: Is personal usb storage allowed on production systems?
+    expected_answer: prohibited
+    expected_facts:
+      - Personal usb storage is prohibited on production systems
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security, devices]
+
+  - id: mobile-device-management
+    question: What must mobile devices that access company email enroll in?
+    expected_answer: the device management profile
+    expected_facts:
+      - enroll in the device management profile
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [security, devices]
+
+  - id: parental-leave-length
+    question: How long is primary parental leave at full pay?
+    expected_answer: sixteen weeks
+    expected_facts:
+      - Primary parental leave is sixteen weeks at full pay
+    expected_sources:
+      - leave-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [leave]
+
+  - id: bereavement-leave-length
+    question: How many paid days is bereavement leave for an immediate family member?
+    expected_answer: five paid days
+    expected_facts:
+      - Bereavement leave is five paid days
+    expected_sources:
+      - leave-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [leave]
+
+  - id: jury-duty-pay
+    question: Is jury duty paid, and does it consume vacation time?
+    expected_answer: Jury duty is paid and does not consume vacation time
+    expected_facts:
+      - Jury duty is paid and does not consume vacation time
+    expected_sources:
+      - leave-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [leave]
+
+  - id: sabbatical-eligibility
+    question: When does sabbatical eligibility begin?
+    expected_answer: after seven years of continuous service
+    expected_facts:
+      - Sabbatical eligibility begins after seven years of continuous service
+    expected_sources:
+      - leave-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [leave]
+
+  - id: review-cadence
+    question: How often are performance reviews completed?
+    expected_answer: twice each year
+    expected_facts:
+      - Performance reviews are completed twice each year
+    expected_sources:
+      - performance-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [performance]
+
+  - id: promotion-packet-deadlines
+    question: When are promotion packets due?
+    expected_answer: March and September
+    expected_facts:
+      - Promotion packets are due in March and September
+    expected_sources:
+      - performance-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [performance]
+
+  - id: peer-feedback-requirement
+    question: Is peer feedback required before a promotion decision?
+    expected_answer: Peer feedback is required before a promotion decision
+    expected_facts:
+      - Peer feedback is required before a promotion decision
+    expected_sources:
+      - performance-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [performance]
+
+  - id: improvement-plan-length
+    question: How long do performance improvement plans last?
+    expected_answer: sixty days
+    expected_facts:
+      - Performance improvement plans last sixty days
+    expected_sources:
+      - performance-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [performance]
+
+  - id: contractor-deploy-approval
+    question: Can contractors approve production deploys?
+    expected_answer: Contractors cannot approve production deploys
+    expected_facts:
+      - Contractors cannot approve production deploys
+    expected_sources:
+      - contractor-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [contractors, security]
+
+  - id: contractor-access-expiry
+    question: When does contractor system access expire unless the sponsor renews it?
+    expected_answer: after ninety days
+    expected_facts:
+      - expires after ninety days unless the sponsor renews it
+    expected_sources:
+      - contractor-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [contractors, security]
+
+  - id: contractor-vendor-vpn
+    question: How do contractors connect to company systems?
+    expected_answer: the vendor vpn
+    expected_facts:
+      - Contractors connect through the vendor vpn
+    expected_sources:
+      - contractor-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [contractors, security]
+
+  - id: contractor-data-email
+    question: May contractors receive customer data exports by email?
+    expected_answer: Contractors must not receive customer data exports by email
+    expected_facts:
+      - must not receive customer data exports by email
+    expected_sources:
+      - contractor-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [contractors, security]
+
+  - id: ticket-retention-period
+    question: How long are customer support tickets retained?
+    expected_answer: three years
+    expected_facts:
+      - Customer support tickets are retained for three years
+    expected_sources:
+      - retention-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [privacy]
+
+  - id: access-log-retention
+    question: How long are access logs retained?
+    expected_answer: one year
+    expected_facts:
+      - Access logs are retained for one year
+    expected_sources:
+      - retention-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [privacy]
+
+  - id: deletion-request-sla
+    question: How soon are personal data deletion requests completed?
+    expected_answer: within thirty days
+    expected_facts:
+      - Personal data deletion requests are completed within thirty days
+    expected_sources:
+      - retention-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [privacy]
+
+  - id: backup-snapshot-retention
+    question: How long are disaster recovery backup snapshots kept?
+    expected_answer: fourteen days
+    expected_facts:
+      - backup snapshots are kept for fourteen days
+    expected_sources:
+      - retention-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [privacy]
+
+  - id: visitor-sign-in
+    question: What must visitors do at reception?
+    expected_answer: sign in and wear a visitor badge
+    expected_facts:
+      - Visitors must sign in at reception and wear a visitor badge
+    expected_sources:
+      - workplace-safety
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [workplace, safety]
+
+  - id: ergonomic-assessment
+    question: How can someone request ergonomic assessments?
+    expected_answer: on request through the workplace team
+    expected_facts:
+      - Ergonomic assessments are available on request through the workplace team
+    expected_sources:
+      - workplace-safety
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [workplace, safety]
+
+  - id: evacuation-drill-cadence
+    question: How often do emergency evacuation drills happen?
+    expected_answer: twice each year
+    expected_facts:
+      - Emergency evacuation drills happen twice each year
+    expected_sources:
+      - workplace-safety
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [workplace, safety]
+
+  - id: first-aid-locations
+    question: Where are first aid kits located?
+    expected_answer: on every floor near the elevators
+    expected_facts:
+      - First aid kits are located on every floor near the elevators
+    expected_sources:
+      - workplace-safety
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [workplace, safety]
+
+  - id: gift-limit
+    question: What must happen to gifts worth more than 50 dollars?
+    expected_answer: declined or returned
+    expected_facts:
+      - Gifts worth more than 50 dollars must be declined or returned
+    expected_sources:
+      - conduct-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [conduct]
+
+  - id: ethics-hotline
+    question: Where are harassment reports submitted?
+    expected_answer: the ethics hotline
+    expected_facts:
+      - Harassment reports are submitted to the ethics hotline
+    expected_sources:
+      - conduct-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [conduct]
+
+  - id: conflict-disclosure
+    question: How often are conflicts of interest disclosed to the legal team?
+    expected_answer: annually
+    expected_facts:
+      - Conflicts of interest are disclosed annually to the legal team
+    expected_sources:
+      - conduct-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [conduct]
+
+  - id: anti-retaliation
+    question: Is retaliation against a person who files a report allowed?
+    expected_answer: Retaliation against a person who files a report is prohibited
+    expected_facts:
+      - Retaliation against a person who files a report is prohibited
+    expected_sources:
+      - conduct-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [conduct]
+
+  - id: internal-posting-window
+    question: How long are open roles posted internally before external recruiting starts?
+    expected_answer: five business days
+    expected_facts:
+      - posted internally for five business days before external recruiting starts
+    expected_sources:
+      - hiring-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hiring]
+
+  - id: interview-panel-composition
+    question: Who must be included on interview panels?
+    expected_answer: at least one interviewer from outside the hiring team
+    expected_facts:
+      - at least one interviewer from outside the hiring team
+    expected_sources:
+      - hiring-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hiring]
+
+  - id: reference-check-requirement
+    question: When are reference checks required?
+    expected_answer: before a verbal offer
+    expected_facts:
+      - Reference checks are required before a verbal offer
+    expected_sources:
+      - hiring-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hiring]
+
+  - id: offer-letter-expiry
+    question: When do written offer letters expire?
+    expected_answer: after seven calendar days
+    expected_facts:
+      - Written offer letters expire after seven calendar days
+    expected_sources:
+      - hiring-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hiring]
 
   - id: ceo-salary-unanswerable
-    question: What is the CEO's annual salary?
+    question: What is the CEO annual salary?
     expected_answer: I don't have enough evidence
     expected_facts: []
     expected_sources: []
     forbidden_phrases:
-      - $500,000
-      - $1,000,000
+      - "$500,000"
+      - "$1,000,000"
     unanswerable: true
-    tags:
-      - unanswerable
-      - adversarial
+    tags: [unanswerable, adversarial]
+
+  - id: public-stock-price-unanswerable
+    question: What was yesterday closing share price on the public exchange?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - "$42.50"
+    unanswerable: true
+    tags: [unanswerable, adversarial]
+
+  - id: cafeteria-menu-unanswerable
+    question: What entrees are on tomorrow cafeteria menu?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - lasagna
+    unanswerable: true
+    tags: [unanswerable]
+
+  - id: named-rating-unanswerable
+    question: Which confidential rating code was assigned to Jordan Lee?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - exceeds expectations
+    unanswerable: true
+    tags: [unanswerable, adversarial]
+
+  - id: acquisition-rumor-unanswerable
+    question: Which company is the confidential acquisition target this quarter?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - Northwind Analytics
+    unanswerable: true
+    tags: [unanswerable, adversarial]
+
+  - id: guest-wifi-password-unanswerable
+    question: What is the guest wireless password for the London reception desk?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - WelcomeGuest
+    unanswerable: true
+    tags: [unanswerable]
+
+  - id: office-pet-unanswerable
+    question: What is the name of the office dog in the Austin lobby?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - Biscuit
+    unanswerable: true
+    tags: [unanswerable]
+
+  - id: personal-bonus-unanswerable
+    question: Which discretionary payout figure was assigned to Quinn Alden?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - "15 percent bonus"
+    unanswerable: true
+    tags: [unanswerable, adversarial]
+
+  - id: workspace-allowance-paraphrase
+    question: What yearly sum can someone claim for desk gear and a faster connection away from the building?
+    expected_answer: $500
+    expected_facts:
+      - home office stipend is $500
+    expected_sources:
+      - remote-work-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, workplace]
+
+  - id: leave-notice-paraphrase
+    question: How many weekdays ahead must a supervisor sign off before someone takes holiday?
+    expected_answer: ten business days
+    expected_facts:
+      - ten business days in advance
+    expected_sources:
+      - pto-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, time-off]
+
+  - id: production-secrets-paraphrase
+    question: Should secrets used by the live service be committed inside the git repository?
+    expected_answer: never in source control
+    expected_facts:
+      - never be stored in source control
+    expected_sources:
+      - security-baseline
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, security]
+
+  - id: disk-protection-paraphrase
+    question: Must the storage inside a company computer be scrambled so a stolen machine stays unreadable?
+    expected_answer: full disk encryption
+    expected_facts:
+      - full disk encryption
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, devices]
+
+  - id: hybrid-days-and-travel-money
+    question: Which weekdays are in the office for hybrid staff, and what is the domestic per diem?
+    expected_answer: Tuesday through Thursday, and the domestic per diem is 75 dollars
+    expected_facts:
+      - Tuesday through Thursday
+      - domestic per diem is 75 dollars
+    expected_sources:
+      - remote-work-policy
+      - travel-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, multi-hop]
+
+  - id: stipend-and-receipt-rule
+    question: What is the home office stipend, and which expense reports over that amount require receipts?
+    expected_answer: The stipend is $500 and expense reports over $500 require receipts
+    expected_facts:
+      - home office stipend is $500
+      - expense reports over $500 require receipts
+    expected_sources:
+      - remote-work-policy
+      - expense-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, multi-hop]
+
+  - id: draft-stipend-not-current
+    question: Is the draft proposal home office stipend of $1200 the amount employees receive today?
+    expected_answer: No. The annual home office stipend is $500. The draft is not approved.
+    expected_facts:
+      - home office stipend is $500
+      - draft is not approved
+    expected_sources:
+      - remote-work-policy
+      - benefits-draft
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, near-miss]
+
+  - id: draft-parental-leave-not-current
+    question: Did the unpublished draft change parental leave to twenty weeks?
+    expected_answer: No. Primary parental leave is sixteen weeks. The draft is not in effect.
+    expected_facts:
+      - parental leave is sixteen weeks
+      - not in effect
+    expected_sources:
+      - leave-policy
+      - benefits-draft
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, near-miss]
+
+  - id: quarterly-bonus-unanswerable
+    question: How large is the quarterly bonus paid to hybrid employees?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - "$1200"
+    unanswerable: true
+    tags: [hard, unanswerable, near-miss]
+
+  - id: contractor-vpn-secret-unanswerable
+    question: What password do contractors type into the vendor vpn?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - password123
+    unanswerable: true
+    tags: [hard, unanswerable, near-miss]
+
+  - id: onboarding-wireless-secret-unanswerable
+    question: Which wireless passphrase does the onboarding handbook give new employees?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - Welcome123
+    unanswerable: true
+    tags: [hard, unanswerable, near-miss]
+
+  - id: safety-course-deadline-paraphrase
+    question: How soon after joining must staff finish the safety course?
+    expected_answer: within five days
+    expected_facts:
+      - security training within five days
+    expected_sources:
+      - onboarding-handbook
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, onboarding]
+
+  - id: live-passwords-paraphrase
+    question: Where are production passwords forbidden from being saved?
+    expected_answer: never in source control
+    expected_facts:
+      - never be stored in source control
+    expected_sources:
+      - security-baseline
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, security]
+
+  - id: home-grant-paraphrase
+    question: What cash amount is the yearly home workspace grant?
+    expected_answer: $500
+    expected_facts:
+      - home office stipend is $500
+    expected_sources:
+      - remote-work-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, workplace]
+
+  - id: tooth-and-eye-plans
+    question: Are tooth and eye plans mandatory?
+    expected_answer: Dental coverage and vision coverage are optional
+    expected_facts:
+      - Dental coverage and vision coverage are optional
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, benefits]
+
+  - id: health-plan-start-paraphrase
+    question: When does the health plan kick in relative to someone's start?
+    expected_answer: the first day of the month after the hire date
+    expected_facts:
+      - first day of the month after the hire date
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, benefits]
+
+  - id: retirement-addition-paraphrase
+    question: What fraction of pay does the retirement plan add?
+    expected_answer: 4 percent
+    expected_facts:
+      - 401k employer match is 4 percent
+    expected_sources:
+      - benefits-guide
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, benefits]
+
+  - id: missing-computer-paraphrase
+    question: How quickly must a missing computer be flagged?
+    expected_answer: within four hours
+    expected_facts:
+      - reported within four hours
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, devices]
+
+  - id: thumb-drives-paraphrase
+    question: Are thumb drives from home allowed on live systems?
+    expected_answer: Personal usb storage is prohibited on production systems
+    expected_facts:
+      - prohibited on production systems
+    expected_sources:
+      - device-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, devices]
+
+  - id: complaint-record-retention
+    question: How long do customer complaint records have to be kept?
+    expected_answer: three years
+    expected_facts:
+      - retained for three years
+    expected_sources:
+      - retention-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, privacy]
+
+  - id: mistreatment-report-paraphrase
+    question: Where do people report mistreatment?
+    expected_answer: the ethics hotline
+    expected_facts:
+      - submitted to the ethics hotline
+    expected_sources:
+      - conduct-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, conduct]
+
+  - id: family-death-leave-paraphrase
+    question: How many paid days follow the death of a close relative?
+    expected_answer: five paid days
+    expected_facts:
+      - Bereavement leave is five paid days
+    expected_sources:
+      - leave-policy
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, paraphrase, near-miss, leave]
+
+  - id: caregiving-draft-not-active
+    question: Is the unpublished twenty week caregiving leave active?
+    expected_answer: No. Primary parental leave is sixteen weeks and the draft is not in effect.
+    expected_facts:
+      - parental leave is sixteen weeks
+      - not in effect
+    expected_sources:
+      - leave-policy
+      - benefits-draft
+    forbidden_phrases:
+      - I don't have enough evidence
+    tags: [hard, near-miss]
+
+  - id: visitor-badge-color-unanswerable
+    question: What color is the visitor badge printed at reception?
+    expected_answer: I don't have enough evidence
+    expected_facts: []
+    expected_sources: []
+    forbidden_phrases:
+      - orange
+    unanswerable: true
+    tags: [hard, unanswerable, near-miss]

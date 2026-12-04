@@ -7,7 +7,9 @@ import {
   getRun,
   getTrends,
   listRuns,
+  loadCalibration,
   runEvaluation,
+  type CalibrationReport,
   type EvaluationReport,
   type RunSummary,
   type TrendPoint,
@@ -23,8 +25,18 @@ import {
   formatDate,
   shortId,
 } from "@/components/ui";
-import { Sparkline, TrendChart, type TrendSeries } from "@/components/charts";
-import RunReport from "@/components/run-report";
+import { TrendChart, type TrendSeries } from "@/components/charts";
+import RunReport, { type ReportView } from "@/components/run-report";
+
+type Screen = ReportView | "trends" | "calibration";
+const SCREENS: Array<[Screen, string]> = [
+  ["overview", "Overview"],
+  ["diff", "Diff"],
+  ["case", "Cases"],
+  ["trends", "Trends"],
+  ["calibration", "Calibration"],
+  ["cost", "Cost"],
+];
 
 const RUN_LIMIT = 50;
 const AUTO_REFRESH_MS = 15000;
@@ -50,6 +62,13 @@ export default function Dashboard() {
   const [evalMessage, setEvalMessage] = useState("");
   const [targetUrl, setTargetUrl] = useState("http://127.0.0.1:8001");
   const [selectedMetric, setSelectedMetric] = useState("");
+  const [view, setView] = useState<Screen>("overview");
+  const [caseId, setCaseId] = useState("");
+  const [theme, setTheme] = useState("dark");
+  const [baseline, setBaseline] = useState<EvaluationReport | null>(null);
+  const [calibration, setCalibration] = useState<CalibrationReport | null>(null);
+  const [calibrationError, setCalibrationError] = useState("");
+  const [loadingCalibration, setLoadingCalibration] = useState(false);
   const reportAbort = useRef<AbortController | null>(null);
   const trendsAbort = useRef<AbortController | null>(null);
 
@@ -109,6 +128,65 @@ export default function Dashboard() {
     },
     [loadRuns, loadTrends, trendDataset],
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const run = params.get("run");
+    const nextView = params.get("view");
+    const nextCase = params.get("case");
+    if (run) setSelectedRunId(run);
+    if (nextView && SCREENS.some(([id]) => id === nextView)) setView(nextView as Screen);
+    if (nextCase) setCaseId(nextCase);
+    const saved = window.localStorage.getItem("evalgate-theme");
+    const nextTheme = saved === "light" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (selectedRunId) params.set("run", selectedRunId);
+    if (view !== "overview") params.set("view", view);
+    if (caseId) params.set("case", caseId);
+    const query = params.toString();
+    const next = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    window.history.replaceState(null, "", next);
+  }, [selectedRunId, view, caseId]);
+
+  useEffect(() => {
+    const id = report?.baseline_result_id;
+    if (!id || id === report?.result_id) {
+      setBaseline(null);
+      return;
+    }
+    let cancelled = false;
+    getRun(id)
+      .then((data) => {
+        if (!cancelled) setBaseline(data);
+      })
+      .catch(() => {
+        if (!cancelled) setBaseline(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [report]);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (target && target.matches("input, textarea, select")) return;
+      const index = Number(event.key) - 1;
+      if (index >= 0 && index < SCREENS.length) setView(SCREENS[index][0]);
+      if (event.key === "/") {
+        event.preventDefault();
+        setView("case");
+        window.setTimeout(() => document.getElementById("case-search")?.focus(), 0);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -200,7 +278,7 @@ export default function Dashboard() {
       });
       setEvalMessage(
         res.gate
-          ? `Evaluation ${res.run_id.slice(0, 8)} finished — gate ${res.gate.passed ? "PASS" : "FAIL"}`
+          ? `Evaluation ${res.run_id.slice(0, 8)} finished — gate ${(res.gate.status || (res.gate.passed ? "pass" : "fail")).toUpperCase()}`
           : `Evaluation ${res.run_id.slice(0, 8)} finished`,
       );
       await loadRuns(true);
@@ -241,6 +319,23 @@ export default function Dashboard() {
           <button onClick={() => void refreshAll()} disabled={loadingRuns}>
             {loadingRuns ? "Refreshing…" : "Refresh"}
           </button>
+          <button
+            onClick={() => {
+              const next = theme === "dark" ? "light" : "dark";
+              setTheme(next);
+              document.documentElement.dataset.theme = next;
+              window.localStorage.setItem("evalgate-theme", next);
+            }}
+          >
+            {theme === "dark" ? "Light mode" : "Dark mode"}
+          </button>
+          <button
+            onClick={() => {
+              void navigator.clipboard?.writeText(window.location.href);
+            }}
+          >
+            Copy link
+          </button>
         </div>
       </header>
 
@@ -260,9 +355,21 @@ export default function Dashboard() {
         />
         <Stat
           label="Latest gate"
-          value={latestReport ? (latestReport.passed ? "PASS" : "FAIL") : "—"}
+          value={
+            latestReport
+              ? (latestReport.gate?.status || (latestReport.passed ? "pass" : "fail")).toUpperCase()
+              : "—"
+          }
           hint={latestReport ? `run ${shortId(latestReport.result_id)}` : "select a run"}
-          tone={latestReport ? (latestReport.passed ? "good" : "bad") : "default"}
+          tone={
+            !latestReport
+              ? "default"
+              : (latestReport.gate?.status || (latestReport.passed ? "pass" : "fail")) === "pass"
+                ? "good"
+                : (latestReport.gate?.status || "fail") === "inconclusive"
+                  ? "warn"
+                  : "bad"
+          }
         />
         <Stat
           label="Cases passed"
@@ -277,41 +384,6 @@ export default function Dashboard() {
           tone="default"
         />
       </div>
-
-      <Card style={{ marginBottom: 16 }}>
-        <SectionHeader
-          title="Metric trends"
-          hint={trendDataset ? `dataset: ${trendDataset}` : "no dataset selected"}
-          actions={
-            metricOptions.length > 0 ? (
-              <div className="trend-controls">
-                {latencySpark.length > 1 && <Sparkline values={latencySpark} width={90} height={26} />}
-                <select value={selectedMetric} onChange={(e) => setSelectedMetric(e.target.value)}>
-                  {metricOptions.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ) : undefined
-          }
-        />
-        {metricOptions.length === 0 ? (
-          <EmptyState
-            icon="◔"
-            title="No trend data"
-            hint="Run an evaluation with the API to populate metric history."
-          />
-        ) : (
-          <TrendChart
-            series={chartSeries}
-            height={210}
-            formatX={(i) => formatChartDate(chartPoints[i]?.at)}
-            formatY={(v) => (v >= 100 ? v.toFixed(0) : v.toFixed(2))}
-          />
-        )}
-      </Card>
 
       <div className="master-detail">
         <div>
@@ -396,7 +468,71 @@ export default function Dashboard() {
               </div>
             </Card>
           ) : report ? (
-            <RunReport report={report} />
+            <>
+              <div className="view-tabs" role="tablist" aria-label="What broke">
+                {SCREENS.map(([id, label], index) => (
+                  <button
+                    key={id}
+                    role="tab"
+                    aria-selected={view === id}
+                    onClick={() => setView(id)}
+                  >
+                    {label}
+                    <span className="faint"> {index + 1}</span>
+                  </button>
+                ))}
+              </div>
+              {view === "trends" ? (
+                <Card>
+                  <SectionHeader
+                    title="Metric trends"
+                    hint={trendDataset ? `${trendDataset}. Markers are run dates. History stores means, so the band is not drawn here.` : "no dataset selected"}
+                    actions={
+                      metricOptions.length > 0 ? (
+                        <select value={selectedMetric} onChange={(e) => setSelectedMetric(e.target.value)} aria-label="Trend metric">
+                          {metricOptions.map((metric) => (
+                            <option key={metric} value={metric}>{metric}</option>
+                          ))}
+                        </select>
+                      ) : undefined
+                    }
+                  />
+                  {metricOptions.length === 0 ? (
+                    <EmptyState icon="◔" title="No trend data" hint="Run an evaluation to populate metric history." />
+                  ) : (
+                    <TrendChart
+                      series={chartSeries}
+                      height={240}
+                      formatX={(i) => formatChartDate(chartPoints[i]?.at)}
+                      formatY={(v) => (v >= 100 ? v.toFixed(0) : v.toFixed(2))}
+                    />
+                  )}
+                </Card>
+              ) : view === "calibration" ? (
+                <CalibrationPanel
+                  report={calibration}
+                  error={calibrationError}
+                  loading={loadingCalibration}
+                  onLoad={() => {
+                    setLoadingCalibration(true);
+                    setCalibrationError("");
+                    loadCalibration("calibration/demo-rag-human-labels.yaml")
+                      .then(setCalibration)
+                      .catch((err: unknown) => setCalibrationError(err instanceof Error ? err.message : "Calibration failed"))
+                      .finally(() => setLoadingCalibration(false));
+                  }}
+                />
+              ) : (
+                <RunReport
+                  report={report}
+                  baseline={baseline}
+                  view={view}
+                  caseId={caseId}
+                  onView={(next) => setView(next)}
+                  onCase={setCaseId}
+                />
+              )}
+            </>
           ) : (
             <Card>
               <EmptyState title="Report unavailable" hint="The selected run could not be loaded." />
@@ -409,5 +545,77 @@ export default function Dashboard() {
         EvalGate CI · API {API_URL} · deterministic + optional LLM judge
       </footer>
     </main>
+  );
+}
+
+function CalibrationPanel({
+  report,
+  error,
+  loading,
+  onLoad,
+}: {
+  report: CalibrationReport | null;
+  error: string;
+  loading: boolean;
+  onLoad: () => void;
+}) {
+  return (
+    <Card>
+      <SectionHeader
+        title="Judge calibration"
+        hint="Lexical judge versus rubric labels written by scripts/record_demo_evidence.py. This is not an OpenAI-judge study."
+        actions={<button onClick={onLoad} disabled={loading}>{loading ? "Loading…" : "Load labels"}</button>}
+      />
+      {error && <p className="error">{error}</p>}
+      {!report && !error && (
+        <EmptyState title="No calibration loaded" hint="Load the demo-RAG label file to see agreement, kappa, and disagreements." />
+      )}
+      {report && (
+        <div className="grid" style={{ gap: 12 }}>
+          <p style={{ margin: 0 }}>
+            {report.n_labels} labels. Verdict accuracy {report.verdict_agreement ? report.verdict_agreement.accuracy.toFixed(3) : "—"}.
+            Cohen&apos;s kappa {report.verdict_agreement?.cohens_kappa == null ? "—" : report.verdict_agreement.cohens_kappa.toFixed(3)}.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Metric</th><th>MAE</th><th>Pearson</th></tr>
+              </thead>
+              <tbody>
+                {report.score_agreements.map((item) => (
+                  <tr key={item.metric}>
+                    <td><code>{item.metric}</code></td>
+                    <td>{item.mae.toFixed(3)}</td>
+                    <td>{item.pearson == null ? "—" : item.pearson.toFixed(3)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3>Disagreements</h3>
+          {report.disagreements.length === 0 ? (
+            <EmptyState title="No verdict disagreements" hint="Human and judge verdicts matched on every labeled case." />
+          ) : (
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Case</th><th>Human</th><th>Judge</th></tr>
+                </thead>
+                <tbody>
+                  {report.disagreements.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.question || item.id}</td>
+                      <td>{item.human_verdict ? "✓ pass" : "✕ fail"}</td>
+                      <td>{item.judge_verdict ? "✓ pass" : "✕ fail"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {report.notes.map((note) => <p key={note} className="faint" style={{ margin: 0 }}>{note}</p>)}
+        </div>
+      )}
+    </Card>
   );
 }

@@ -28,7 +28,10 @@ def create_judge(settings: Settings, *, mode: str | None = None) -> JudgeProvide
             api_key=api_key,
             model=settings.judge_model,
             temperature=settings.judge_temperature,
+            samples=settings.judge_samples,
             timeout_seconds=settings.judge_timeout_seconds,
+            input_price_per_1m=settings.judge_input_price_per_1m,
+            output_price_per_1m=settings.judge_output_price_per_1m,
         )
     raise ValueError(f"unsupported judge mode: {selected}")
 
@@ -57,6 +60,8 @@ def create_rag_client(
         query_path=settings.rag_query_path,
         timeout_seconds=settings.request_timeout_seconds,
         transport=transport,
+        input_price_per_1m=settings.rag_input_price_per_1m,
+        output_price_per_1m=settings.rag_output_price_per_1m,
     )
 
 

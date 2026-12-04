@@ -94,10 +94,19 @@ async def create_evaluation(
                 conn,
                 dataset_name=result.dataset_name,
                 dataset_version=result.dataset_version,
+                dataset_hash=result.dataset_hash,
             )
+            if baseline is None and result.dataset_hash:
+                baseline = repository.get_latest_run(
+                    conn,
+                    dataset_name=result.dataset_name,
+                    dataset_version=result.dataset_version,
+                )
         gate_report = evaluate_gate(result, baseline=baseline, policy=policy)
         result.gate = gate_report
         result.passed = gate_report.passed
+        if baseline is not None:
+            result.baseline_result_id = baseline.result_id
 
     stored = False
     if request.store:
@@ -145,6 +154,8 @@ async def metric_trends(
         values = {**report.get("aggregate", {}), **{
             f"judge_{key}": value for key, value in report.get("judge_aggregate", {}).items()
         }}
+        values.update({f"usage_{key}": value for key, value in report.get("usage", {}).items()})
+        values.update({f"cost_{key}": value for key, value in report.get("cost", {}).items()})
         selected = {metric: values[metric]} if metric and metric in values else values
         for name, value in selected.items():
             points.append(
@@ -153,6 +164,7 @@ async def metric_trends(
                     "created_at": run.created_at.isoformat() if run.created_at else None,
                     "dataset_name": run.dataset_name,
                     "dataset_version": run.dataset_version,
+                    "dataset_hash": run.dataset_hash,
                     "metric": name,
                     "value": value,
                 }

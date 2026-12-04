@@ -5,6 +5,7 @@ export type RunSummary = {
   id: string;
   dataset_name: string;
   dataset_version: string;
+  dataset_hash?: string | null;
   target_url: string;
   git_sha: string;
   judge_name: string;
@@ -22,6 +23,14 @@ export type ContextItem = {
   metadata?: Record<string, unknown> | null;
 };
 
+export type UsageMetadata = {
+  prompt_tokens?: number | null;
+  completion_tokens?: number | null;
+  total_tokens?: number | null;
+  cost_usd?: number | null;
+  metadata?: Record<string, unknown> | null;
+};
+
 export type RagResponse = {
   answer?: string;
   contexts?: ContextItem[];
@@ -29,12 +38,16 @@ export type RagResponse = {
   model_version?: string;
   prompt_version?: string;
   latency_ms?: number | null;
+  usage?: UsageMetadata | null;
   metadata?: Record<string, unknown> | null;
 };
 
 export type CaseResult = {
   case_id: string;
   question: string;
+  expected_answer?: string | null;
+  expected_facts?: string[];
+  cluster?: string | null;
   response?: RagResponse;
   metrics: Record<string, number>;
   judge?: Record<string, unknown> | null;
@@ -48,18 +61,50 @@ export type GateFailure = {
   expected: string;
   actual: number;
   baseline?: number | null;
+  ci_low?: number | null;
+  ci_high?: number | null;
+  method?: string | null;
+};
+
+export type MetricComparison = {
+  metric: string;
+  candidate: number;
+  baseline: number;
+  drop: number;
+  allowance: number;
+  n: number;
+  method: string;
+  significant: boolean;
+  verdict?: "pass" | "fail" | "inconclusive";
+  ci_low?: number | null;
+  ci_high?: number | null;
+  clusters?: number | null;
+  note?: string | null;
+};
+
+export type CaseFlip = {
+  case_id: string;
+  question: string;
+  baseline_passed: boolean;
+  candidate_passed: boolean;
+  direction: string;
 };
 
 export type GateReport = {
   passed: boolean;
+  status?: "pass" | "fail" | "inconclusive";
+  on_inconclusive?: "warn" | "fail" | "require_review";
   failures: GateFailure[];
   checked_metrics: string[];
+  comparisons?: MetricComparison[];
+  flips?: CaseFlip[];
 };
 
 export type EvaluationReport = {
   result_id: string;
   dataset_name: string;
   dataset_version: string;
+  dataset_hash?: string | null;
   target_url: string;
   git_sha: string;
   judge_name: string;
@@ -70,9 +115,30 @@ export type EvaluationReport = {
   aggregate: Record<string, number>;
   judge_aggregate: Record<string, number>;
   latency: Record<string, number>;
+  usage?: Record<string, number>;
+  cost?: Record<string, number>;
   cases: CaseResult[];
   passed: boolean;
   gate?: GateReport | null;
+  baseline_result_id?: string | null;
+};
+
+export type CalibrationDisagreement = {
+  id: string;
+  question: string;
+  human_verdict: boolean;
+  judge_verdict: boolean;
+  human_correctness?: number | null;
+  judge_correctness?: number | null;
+};
+
+export type CalibrationReport = {
+  dataset_name: string;
+  n_labels: number;
+  score_agreements: Array<{ metric: string; n: number; mae: number; pearson?: number | null }>;
+  verdict_agreement?: { accuracy: number; cohens_kappa?: number | null } | null;
+  disagreements: CalibrationDisagreement[];
+  notes: string[];
 };
 
 export type TrendPoint = {
@@ -80,6 +146,7 @@ export type TrendPoint = {
   created_at: string | null;
   dataset_name: string;
   dataset_version: string;
+  dataset_hash?: string | null;
   metric: string;
   value: number;
 };
@@ -114,6 +181,14 @@ export async function listRuns(limit = 50, signal?: AbortSignal): Promise<RunSum
     { signal },
   );
   return data.items || [];
+}
+
+export async function loadCalibration(labelsPath: string): Promise<CalibrationReport> {
+  return fetchJSON<CalibrationReport>("/v1/calibrations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ labels_path: labelsPath }),
+  });
 }
 
 export async function getRun(runId: string, signal?: AbortSignal): Promise<EvaluationReport> {

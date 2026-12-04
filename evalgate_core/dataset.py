@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,15 @@ def dataset_from_dict(payload: dict[str, Any]) -> EvaluationDataset:
     if "dataset" in payload and "case" in payload:
         return _cases_to_dataset([payload["case"]], payload["dataset"], payload.get("version", "1"))
     raise ValueError("dataset payload must contain a 'cases' list")
+
+
+def dataset_hash(dataset: EvaluationDataset) -> str:
+    payload = json.dumps(
+        dataset.model_dump(mode="json"),
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return f"sha256:{hashlib.sha256(payload).hexdigest()}"
 
 
 def load_dataset(source: str | Path) -> EvaluationDataset:

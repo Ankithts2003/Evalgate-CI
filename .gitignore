@@ -9,6 +9,7 @@ venv/
 *.sqlite3
 evals/results/
 !evals/results/.gitkeep
+evals/calibration/
 node_modules/
 .next/
 dashboard/out/

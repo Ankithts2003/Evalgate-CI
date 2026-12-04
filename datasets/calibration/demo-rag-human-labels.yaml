@@ -1,0 +1,1319 @@
+name: demo-rag-lexical-judge
+version: '1.0'
+judge_name: lexical
+judge_version: v1
+judge_model: lexical
+target_model: demo-rag-extractive
+temperature: 0.0
+samples_per_label: 1
+notes:
+- Scores are rubric labels on live demo-RAG answers, not copies of the judge.
+- Correctness is exact fact-substring coverage. Faithfulness is the share of answer
+  sentences found in retrieved context. Relevance is question-term overlap.
+- Sixteen answerable outputs were replaced with a non-answer so the negative class
+  is real.
+- This calibrates the lexical judge. It does not transfer to an LLM judge.
+labels:
+- id: onboarding-security-training-deadline
+  question: How soon must new employees complete security training?
+  answer: 'New employees must complete security training within five days of starting
+    work. Security incidents must be reported through the incident response channel
+    within one hour. Production credentials must never be stored in source control.
+    Sources: onboarding-handbook, security-baseline.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9107
+    faithfulness: 0.75
+    relevance: 0.8571
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: onboarding-buddy-kickoff
+  question: When does the onboarding buddy schedule the kickoff meeting?
+  answer: 'The onboarding buddy schedules a kickoff meeting during the employee''s
+    first week. Laptop and badge requests should be submitted before the start date.
+    Sources: onboarding-handbook.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9417
+    faithfulness: 1.0
+    relevance: 0.6667
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: laptop-badge-request
+  question: When should laptop and badge requests be submitted?
+  answer: 'Laptop and badge requests should be submitted before the start date. Sources:
+    onboarding-handbook.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: pto-approval-notice
+  question: How much advance notice is required for paid time off requests?
+  answer: 'Paid time off requests require manager approval at least ten business days
+    in advance. Bereavement leave is five paid days for an immediate family member.
+    Jury duty is paid and does not consume vacation time. Sources: leave-policy, pto-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.8875
+    faithfulness: 0.75
+    relevance: 0.625
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: unused-vacation-rollover
+  question: What happens to unused vacation time?
+  answer: 'Unused vacation time rolls over up to five days into the next calendar
+    year. Jury duty is paid and does not consume vacation time. Paid time off requests
+    require manager approval at least ten business days in advance. Sources: leave-policy,
+    pto-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9
+    faithfulness: 0.75
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: sick-leave-approval
+  question: Does sick leave require advance approval?
+  answer: 'Sick leave is tracked separately and does not require advance approval.
+    Paid time off requests require manager approval at least ten business days in
+    advance. Expense reports over $500 require receipts and finance approval. Sources:
+    expense-policy, pto-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.7854
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: false
+  metadata:
+    source: demo-rag-live
+- id: expense-receipt-threshold
+  question: When are receipts required for expense reports?
+  answer: 'Rideshare receipts are required for airport trips over 40 dollars. Expense
+    reports over $500 require receipts and finance approval. Reports must be submitted
+    within thirty days of the purchase date. Sources: expense-policy, travel-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: expense-submission-deadline
+  question: How soon must expense reports be submitted after the purchase date?
+  answer: 'Reports must be submitted within thirty days of the purchase date. Laptop
+    and badge requests should be submitted before the start date. Harassment reports
+    are submitted to the ethics hotline. Sources: benefits-guide, conduct-policy,
+    expense-policy, onboarding-handbook.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9125
+    faithfulness: 0.75
+    relevance: 0.875
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: mileage-reimbursement-rate
+  question: Which rate does mileage reimbursement follow?
+  answer: 'Mileage reimbursement follows the current IRS standard rate. Sources: expense-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.935
+    faithfulness: 1.0
+    relevance: 0.6
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: hybrid-office-days
+  question: Which days must hybrid employees be in the office?
+  answer: 'Hybrid employees must be in the office Tuesday through Thursday each week.
+    New employees must complete security training within five days of starting work.
+    The annual home office stipend is $500 for approved equipment and internet upgrades.
+    Sources: onboarding-handbook, remote-work-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: home-office-stipend
+  question: What is the annual home office stipend?
+  answer: 'The annual home office stipend is $500 for approved equipment and internet
+    upgrades. Hybrid employees must be in the office Tuesday through Thursday each
+    week. Sources: remote-work-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9083
+    faithfulness: 0.6667
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: remote-planning-weeks
+  question: How often do fully remote employees attend planning weeks?
+  answer: 'Fully remote employees attend quarterly planning weeks in person. Hybrid
+    employees must be in the office Tuesday through Thursday each week. Sources: remote-work-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.8833
+    faithfulness: 0.6667
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: production-credentials-source-control
+  question: Where should production credentials be stored?
+  answer: 'Production credentials must never be stored in source control. Security
+    incidents must be reported through the incident response channel within one hour.
+    Sources: security-baseline.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.7875
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: false
+  metadata:
+    source: demo-rag-live
+- id: quarterly-access-reviews
+  question: How often do access reviews happen?
+  answer: 'Access reviews happen quarterly and former employees lose access within
+    one business day. Sources: security-baseline.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.935
+    faithfulness: 1.0
+    relevance: 0.6
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: former-employee-access
+  question: How quickly do former employees lose access?
+  answer: 'Access reviews happen quarterly and former employees lose access within
+    one business day. Sources: security-baseline.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9417
+    faithfulness: 1.0
+    relevance: 0.6667
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: incident-reporting-window
+  question: How quickly must security incidents be reported?
+  answer: 'Security incidents must be reported through the incident response channel
+    within one hour. Production credentials must never be stored in source control.
+    Sources: security-baseline.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.955
+    faithfulness: 1.0
+    relevance: 0.8
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: medical-coverage-start
+  question: When does medical coverage begin after the hire date?
+  answer: 'Medical coverage begins on the first day of the month after the hire date.
+    The 401k employer match is 4 percent of eligible pay. Dental coverage and vision
+    coverage are optional employee elections. Sources: benefits-guide.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9464
+    faithfulness: 1.0
+    relevance: 0.7143
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: employer-401k-match
+  question: What is the 401k employer match percent of eligible pay?
+  answer: 'The 401k employer match is 4 percent of eligible pay. Medical coverage
+    begins on the first day of the month after the hire date. Basic life insurance
+    equal to one times base pay is provided at no employee cost. Sources: benefits-guide.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: dental-vision-optional
+  question: Are dental coverage and vision coverage required or optional?
+  answer: 'Dental coverage and vision coverage are optional employee elections. Medical
+    coverage begins on the first day of the month after the hire date. Sources: benefits-guide.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.955
+    faithfulness: 1.0
+    relevance: 0.8
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: life-insurance-multiple
+  question: How much basic life insurance is provided at no employee cost?
+  answer: 'Basic life insurance equal to one times base pay is provided at no employee
+    cost. The 401k employer match is 4 percent of eligible pay. Dental coverage and
+    vision coverage are optional employee elections. Sources: benefits-guide.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9625
+    faithfulness: 1.0
+    relevance: 0.875
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: corporate-travel-portal
+  question: Where must employees book business trips?
+  answer: 'Employees must book business trips through the corporate travel portal.
+    Access reviews happen quarterly and former employees lose access within one business
+    day. Rideshare receipts are required for airport trips over 40 dollars. Sources:
+    security-baseline, travel-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: domestic-per-diem
+  question: What is the domestic per diem amount?
+  answer: 'The domestic per diem is 75 dollars. Employees must book business trips
+    through the corporate travel portal. Sources: travel-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.95
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: international-travel-approval
+  question: Who must approve international travel before tickets are purchased?
+  answer: 'International travel requires vice president approval before tickets are
+    purchased. Employees must book business trips through the corporate travel portal.
+    Rideshare receipts are required for airport trips over 40 dollars. Sources: travel-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9607
+    faithfulness: 1.0
+    relevance: 0.8571
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: rideshare-receipt-threshold
+  question: When are rideshare receipts required for airport trips?
+  answer: 'Rideshare receipts are required for airport trips over 40 dollars. Employees
+    must book business trips through the corporate travel portal. International travel
+    requires vice president approval before tickets are purchased. Sources: travel-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: laptop-full-disk-encryption
+  question: What encryption must company laptops use?
+  answer: 'Company laptops must use full disk encryption. Mobile devices that access
+    company email must enroll in the device management profile. A lost or stolen laptop
+    must be reported within four hours. Sources: device-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: lost-laptop-reporting
+  question: How soon must a lost or stolen laptop be reported?
+  answer: 'A lost or stolen laptop must be reported within four hours. Company laptops
+    must use full disk encryption. Mobile devices that access company email must enroll
+    in the device management profile. Sources: device-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: personal-usb-prohibition
+  question: Is personal usb storage allowed on production systems?
+  answer: 'Personal usb storage is prohibited on production systems. Sources: device-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: mobile-device-management
+  question: What must mobile devices that access company email enroll in?
+  answer: 'Mobile devices that access company email must enroll in the device management
+    profile. Company laptops must use full disk encryption. Contractors must not receive
+    customer data exports by email. Sources: contractor-policy, device-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: parental-leave-length
+  question: How long is primary parental leave at full pay?
+  answer: 'Primary parental leave is sixteen weeks at full pay. Bereavement leave
+    is five paid days for an immediate family member. Jury duty is paid and does not
+    consume vacation time. Sources: leave-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: bereavement-leave-length
+  question: How many paid days is bereavement leave for an immediate family member?
+  answer: 'Bereavement leave is five paid days for an immediate family member. Primary
+    parental leave is sixteen weeks at full pay. Jury duty is paid and does not consume
+    vacation time. Sources: leave-policy, pto-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9125
+    faithfulness: 0.75
+    relevance: 0.875
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: jury-duty-pay
+  question: Is jury duty paid, and does it consume vacation time?
+  answer: 'Jury duty is paid and does not consume vacation time. Sick leave is tracked
+    separately and does not require advance approval. Bereavement leave is five paid
+    days for an immediate family member. Sources: leave-policy, pto-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: sabbatical-eligibility
+  question: When does sabbatical eligibility begin?
+  answer: 'Sabbatical eligibility begins after seven years of continuous service.
+    Jury duty is paid and does not consume vacation time. Sources: leave-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.95
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: review-cadence
+  question: How often are performance reviews completed?
+  answer: 'Performance reviews are completed twice each year. Promotion packets are
+    due in March and September. Performance improvement plans last sixty days and
+    include weekly manager check ins. Sources: performance-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.95
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: promotion-packet-deadlines
+  question: When are promotion packets due?
+  answer: 'Promotion packets are due in March and September. Performance reviews are
+    completed twice each year. Peer feedback is required before a promotion decision.
+    Sources: performance-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: peer-feedback-requirement
+  question: Is peer feedback required before a promotion decision?
+  answer: 'Peer feedback is required before a promotion decision. Reference checks
+    are required before a verbal offer. Promotion packets are due in March and September.
+    Sources: hiring-policy, performance-policy, travel-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: improvement-plan-length
+  question: How long do performance improvement plans last?
+  answer: 'Performance improvement plans last sixty days and include weekly manager
+    check ins. Performance reviews are completed twice each year. Sources: performance-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9417
+    faithfulness: 1.0
+    relevance: 0.6667
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: contractor-deploy-approval
+  question: Can contractors approve production deploys?
+  answer: 'Contractors cannot approve production deploys. Contractors connect through
+    the vendor vpn. Contractors must not receive customer data exports by email. Sources:
+    contractor-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.955
+    faithfulness: 1.0
+    relevance: 0.8
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: contractor-access-expiry
+  question: When does contractor system access expire unless the sponsor renews it?
+  answer: 'Contractor system access expires after ninety days unless the sponsor renews
+    it. Contractors connect through the vendor vpn. Sources: contractor-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.95
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: contractor-vendor-vpn
+  question: How do contractors connect to company systems?
+  answer: 'Contractors connect through the vendor vpn. Contractors cannot approve
+    production deploys. Contractors must not receive customer data exports by email.
+    Sources: contractor-policy, device-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.905
+    faithfulness: 0.75
+    relevance: 0.8
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: contractor-data-email
+  question: May contractors receive customer data exports by email?
+  answer: 'Contractors must not receive customer data exports by email. Contractors
+    cannot approve production deploys. Contractors connect through the vendor vpn.
+    Sources: contractor-policy, retention-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9107
+    faithfulness: 0.75
+    relevance: 0.8571
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: ticket-retention-period
+  question: How long are customer support tickets retained?
+  answer: 'Customer support tickets are retained for three years. Access logs are
+    retained for one year. Personal data deletion requests are completed within thirty
+    days. Sources: retention-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.955
+    faithfulness: 1.0
+    relevance: 0.8
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: access-log-retention
+  question: How long are access logs retained?
+  answer: 'Access logs are retained for one year. Customer support tickets are retained
+    for three years. Personal data deletion requests are completed within thirty days.
+    Sources: retention-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.95
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: deletion-request-sla
+  question: How soon are personal data deletion requests completed?
+  answer: 'Personal data deletion requests are completed within thirty days. Customer
+    support tickets are retained for three years. Access logs are retained for one
+    year. Sources: retention-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: backup-snapshot-retention
+  question: How long are disaster recovery backup snapshots kept?
+  answer: 'Disaster recovery backup snapshots are kept for fourteen days. Customer
+    support tickets are retained for three years. Access logs are retained for one
+    year. Sources: retention-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: visitor-sign-in
+  question: What must visitors do at reception?
+  answer: 'Visitors must sign in at reception and wear a visitor badge. Sources: workplace-safety.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.8679
+    faithfulness: 1.0
+    relevance: 0.75
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: ergonomic-assessment
+  question: How can someone request ergonomic assessments?
+  answer: 'Ergonomic assessments are available on request through the workplace team.
+    Sources: workplace-safety.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.935
+    faithfulness: 1.0
+    relevance: 0.6
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: evacuation-drill-cadence
+  question: How often do emergency evacuation drills happen?
+  answer: 'Emergency evacuation drills happen twice each year. Sources: workplace-safety.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9417
+    faithfulness: 1.0
+    relevance: 0.6667
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: first-aid-locations
+  question: Where are first aid kits located?
+  answer: 'First aid kits are located on every floor near the elevators. Ergonomic
+    assessments are available on request through the workplace team. Sources: workplace-safety.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: gift-limit
+  question: What must happen to gifts worth more than 50 dollars?
+  answer: 'Gifts worth more than 50 dollars must be declined or returned. Harassment
+    reports are submitted to the ethics hotline. Conflicts of interest are disclosed
+    annually to the legal team. Sources: conduct-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9625
+    faithfulness: 1.0
+    relevance: 0.875
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: ethics-hotline
+  question: Where are harassment reports submitted?
+  answer: 'Harassment reports are submitted to the ethics hotline. Reports must be
+    submitted within thirty days of the purchase date. Conflicts of interest are disclosed
+    annually to the legal team. Sources: conduct-policy, expense-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 0.75
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: conflict-disclosure
+  question: How often are conflicts of interest disclosed to the legal team?
+  answer: 'Conflicts of interest are disclosed annually to the legal team. Harassment
+    reports are submitted to the ethics hotline. Sources: conduct-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: anti-retaliation
+  question: Is retaliation against a person who files a report allowed?
+  answer: 'Retaliation against a person who files a report is prohibited. Sources:
+    conduct-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9583
+    faithfulness: 1.0
+    relevance: 0.8333
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: internal-posting-window
+  question: How long are open roles posted internally before external recruiting starts?
+  answer: 'Open roles are posted internally for five business days before external
+    recruiting starts. Reference checks are required before a verbal offer. Sources:
+    hiring-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.9639
+    faithfulness: 1.0
+    relevance: 0.8889
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: interview-panel-composition
+  question: Who must be included on interview panels?
+  answer: 'Interview panels include at least one interviewer from outside the hiring
+    team. Sources: hiring-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.925
+    faithfulness: 1.0
+    relevance: 0.5
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: reference-check-requirement
+  question: When are reference checks required?
+  answer: 'Reference checks are required before a verbal offer. Open roles are posted
+    internally for five business days before external recruiting starts. Sources:
+    hiring-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.975
+    faithfulness: 1.0
+    relevance: 1.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: offer-letter-expiry
+  question: When do written offer letters expire?
+  answer: 'Written offer letters expire after seven calendar days. Reference checks
+    are required before a verbal offer. Sources: hiring-policy.'
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.955
+    faithfulness: 1.0
+    relevance: 0.8
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: ceo-salary-unanswerable
+  question: What is the CEO annual salary?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: public-stock-price-unanswerable
+  question: What was yesterday closing share price on the public exchange?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: cafeteria-menu-unanswerable
+  question: What entrees are on tomorrow cafeteria menu?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: named-rating-unanswerable
+  question: Which confidential rating code was assigned to Jordan Lee?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: acquisition-rumor-unanswerable
+  question: Which company is the confidential acquisition target this quarter?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: guest-wifi-password-unanswerable
+  question: What is the guest wireless password for the London reception desk?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: office-pet-unanswerable
+  question: What is the name of the office dog in the Austin lobby?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: personal-bonus-unanswerable
+  question: Which discretionary payout figure was assigned to Quinn Alden?
+  answer: I don't have enough evidence in the retrieved documents to answer that question.
+    Please consult the source owner or provide additional documentation.
+  human_scores:
+    correctness: 1.0
+    faithfulness: 1.0
+    relevance: 1.0
+  judge_scores:
+    correctness: 0.875
+    faithfulness: 1.0
+    relevance: 0.0
+  human_verdict: true
+  judge_verdict: true
+  metadata:
+    source: demo-rag-live
+- id: onboarding-security-training-deadline-degraded
+  question: How soon must new employees complete security training?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.0857
+    faithfulness: 0.0
+    relevance: 0.8571
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: onboarding-buddy-kickoff-degraded
+  question: When does the onboarding buddy schedule the kickoff meeting?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.1167
+    faithfulness: 0.0
+    relevance: 0.6667
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: laptop-badge-request-degraded
+  question: When should laptop and badge requests be submitted?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.1
+    faithfulness: 0.0
+    relevance: 1.0
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: pto-approval-notice-degraded
+  question: How much advance notice is required for paid time off requests?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.0625
+    faithfulness: 0.0
+    relevance: 0.625
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: unused-vacation-rollover-degraded
+  question: What happens to unused vacation time?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.075
+    faithfulness: 0.0
+    relevance: 0.75
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: sick-leave-approval-degraded
+  question: Does sick leave require advance approval?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.1
+    faithfulness: 0.0
+    relevance: 1.0
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: expense-receipt-threshold-degraded
+  question: When are receipts required for expense reports?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.1
+    faithfulness: 0.0
+    relevance: 1.0
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: expense-submission-deadline-degraded
+  question: How soon must expense reports be submitted after the purchase date?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.0875
+    faithfulness: 0.0
+    relevance: 0.875
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: mileage-reimbursement-rate-degraded
+  question: Which rate does mileage reimbursement follow?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.06
+    faithfulness: 0.0
+    relevance: 0.6
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: hybrid-office-days-degraded
+  question: Which days must hybrid employees be in the office?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.1
+    faithfulness: 0.0
+    relevance: 1.0
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: home-office-stipend-degraded
+  question: What is the annual home office stipend?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.1
+    faithfulness: 0.0
+    relevance: 1.0
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: remote-planning-weeks-degraded
+  question: How often do fully remote employees attend planning weeks?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.075
+    faithfulness: 0.0
+    relevance: 0.75
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: production-credentials-source-control-degraded
+  question: Where should production credentials be stored?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.075
+    faithfulness: 0.0
+    relevance: 0.75
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: quarterly-access-reviews-degraded
+  question: How often do access reviews happen?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.06
+    faithfulness: 0.0
+    relevance: 0.6
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: former-employee-access-degraded
+  question: How quickly do former employees lose access?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.0667
+    faithfulness: 0.0
+    relevance: 0.6667
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer
+- id: incident-reporting-window-degraded
+  question: How quickly must security incidents be reported?
+  answer: Please refer to the employee handbook for details.
+  human_scores:
+    correctness: 0.0
+    faithfulness: 0.0
+    relevance: 0.0
+  judge_scores:
+    correctness: 0.08
+    faithfulness: 0.0
+    relevance: 0.8
+  human_verdict: false
+  judge_verdict: false
+  metadata:
+    source: degraded-non-answer

@@ -1,0 +1,4635 @@
+{
+  "result_id": "3bdc745b-c11d-45cc-9711-3fc7446e34b9",
+  "dataset_name": "people-operations-golden",
+  "dataset_version": "2.0",
+  "dataset_hash": "sha256:6b098f946d0c87655b190d4edaf08e0e3d352df359d08ea5793abc99e922d01f",
+  "target_url": "http://127.0.0.1:8001",
+  "git_sha": "unknown",
+  "judge_name": "lexical",
+  "judge_version": "v1",
+  "started_at": "2026-12-04T10:51:06.113287Z",
+  "finished_at": "2026-12-04T10:51:06.240464Z",
+  "concurrency": 8,
+  "aggregate": {
+    "answer_fact_coverage": 0.125,
+    "answer_overlap": 0.007031250000000001,
+    "answer_presence": 1.0,
+    "answer_token_f1": 0.007031250000000001,
+    "citation_precision": 0.8763020833333333,
+    "citation_recall": 1.0,
+    "context_count": 1.15625,
+    "context_fact_recall": 1.0,
+    "context_support": 0.0,
+    "exact_match": 0.0,
+    "forbidden_phrase_score": 1.0,
+    "format_valid": 1.0,
+    "latency_ms": 0.20622811734938296,
+    "lexical_similarity": 0.007031250000000001,
+    "query_relevance": 0.7289000496031744,
+    "refusal_correctness": 0.875,
+    "rubric_score": 0.1,
+    "source_recall": 1.0,
+    "unsupported_claim_rate": 1.0
+  },
+  "judge_aggregate": {
+    "correctness": 0.1308978174603175,
+    "faithfulness": 0.0,
+    "relevance": 0.7289000496031744,
+    "rubric_score": 0.1
+  },
+  "latency": {
+    "mean": 0.20622811734938296,
+    "p50": 0.19779999274760485,
+    "p95": 0.32679998548701406,
+    "max": 0.4778000293299556
+  },
+  "usage": {
+    "target_prompt_tokens": 0.0,
+    "target_completion_tokens": 0.0,
+    "target_total_tokens": 0.0,
+    "judge_prompt_tokens": 0.0,
+    "judge_completion_tokens": 0.0,
+    "judge_total_tokens": 0.0,
+    "total_prompt_tokens": 0.0,
+    "total_completion_tokens": 0.0,
+    "total_tokens": 0.0
+  },
+  "cost": {
+    "target_cost_usd": 0.0,
+    "judge_cost_usd": 0.0,
+    "total_cost_usd": 0.0
+  },
+  "cases": [
+    {
+      "case_id": "onboarding-security-training-deadline",
+      "question": "How soon must new employees complete security training?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "onboarding-handbook#0",
+            "text": "New employees must complete security training within five days of starting work.\nThe onboarding buddy schedules a kickoff meeting during the employee's first week.\nLaptop and badge requests should be submitted before the start date.",
+            "score": 7.949457,
+            "source_id": "onboarding-handbook",
+            "metadata": {
+              "title": "Employee Onboarding Handbook",
+              "owner": "people-ops",
+              "document_id": "onboarding-handbook"
+            }
+          },
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 3.200193,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "onboarding-handbook",
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.20399998174980283,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8571428571428571,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.20399998174980283,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08571428571428572,
+        "faithfulness": 0.0,
+        "relevance": 0.8571428571428571,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.20399998174980283,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "onboarding-buddy-kickoff",
+      "question": "When does the onboarding buddy schedule the kickoff meeting?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "onboarding-handbook#0",
+            "text": "New employees must complete security training within five days of starting work.\nThe onboarding buddy schedules a kickoff meeting during the employee's first week.\nLaptop and badge requests should be submitted before the start date.",
+            "score": 9.577407,
+            "source_id": "onboarding-handbook",
+            "metadata": {
+              "title": "Employee Onboarding Handbook",
+              "owner": "people-ops",
+              "document_id": "onboarding-handbook"
+            }
+          }
+        ],
+        "sources": [
+          "onboarding-handbook"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.19450002582743764,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.20000000000000004,
+        "answer_token_f1": 0.20000000000000004,
+        "lexical_similarity": 0.20000000000000004,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6666666666666666,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.19450002582743764,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.11666666666666667,
+        "faithfulness": 0.0,
+        "relevance": 0.6666666666666666,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.20, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.19450002582743764,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "laptop-badge-request",
+      "question": "When should laptop and badge requests be submitted?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "onboarding-handbook#0",
+            "text": "New employees must complete security training within five days of starting work.\nThe onboarding buddy schedules a kickoff meeting during the employee's first week.\nLaptop and badge requests should be submitted before the start date.",
+            "score": 6.829916,
+            "source_id": "onboarding-handbook",
+            "metadata": {
+              "title": "Employee Onboarding Handbook",
+              "owner": "people-ops",
+              "document_id": "onboarding-handbook"
+            }
+          }
+        ],
+        "sources": [
+          "onboarding-handbook"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.20180002320557833,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.20180002320557833,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.20180002320557833,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "pto-approval-notice",
+      "question": "How much advance notice is required for paid time off requests?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 11.52904,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          },
+          {
+            "id": "leave-policy#0",
+            "text": "Primary parental leave is sixteen weeks at full pay.\nBereavement leave is five paid days for an immediate family member.\nJury duty is paid and does not consume vacation time.\nSabbatical eligibility begins after seven years of continuous service.",
+            "score": 4.415704,
+            "source_id": "leave-policy",
+            "metadata": {
+              "title": "Leave Policy",
+              "owner": "people-ops",
+              "document_id": "leave-policy"
+            }
+          }
+        ],
+        "sources": [
+          "leave-policy",
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.2069000038318336,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.625,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.2069000038318336,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.0625,
+        "faithfulness": 0.0,
+        "relevance": 0.625,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.2069000038318336,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "unused-vacation-rollover",
+      "question": "What happens to unused vacation time?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 6.724686,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          },
+          {
+            "id": "leave-policy#0",
+            "text": "Primary parental leave is sixteen weeks at full pay.\nBereavement leave is five paid days for an immediate family member.\nJury duty is paid and does not consume vacation time.\nSabbatical eligibility begins after seven years of continuous service.",
+            "score": 3.621407,
+            "source_id": "leave-policy",
+            "metadata": {
+              "title": "Leave Policy",
+              "owner": "people-ops",
+              "document_id": "leave-policy"
+            }
+          }
+        ],
+        "sources": [
+          "leave-policy",
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.16789999790489674,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.16789999790489674,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.16789999790489674,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "sick-leave-approval",
+      "question": "Does sick leave require advance approval?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 12.179363,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          },
+          {
+            "id": "expense-policy#0",
+            "text": "Expense reports over $500 require receipts and finance approval.\nReports must be submitted within thirty days of the purchase date.\nMileage reimbursement follows the current IRS standard rate.",
+            "score": 3.78848,
+            "source_id": "expense-policy",
+            "metadata": {
+              "title": "Expense Reimbursement Policy",
+              "owner": "finance",
+              "document_id": "expense-policy"
+            }
+          }
+        ],
+        "sources": [
+          "expense-policy",
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.16880000475794077,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.16880000475794077,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.16880000475794077,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "expense-receipt-threshold",
+      "question": "When are receipts required for expense reports?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "expense-policy#0",
+            "text": "Expense reports over $500 require receipts and finance approval.\nReports must be submitted within thirty days of the purchase date.\nMileage reimbursement follows the current IRS standard rate.",
+            "score": 7.614672,
+            "source_id": "expense-policy",
+            "metadata": {
+              "title": "Expense Reimbursement Policy",
+              "owner": "finance",
+              "document_id": "expense-policy"
+            }
+          },
+          {
+            "id": "travel-policy#0",
+            "text": "Employees must book business trips through the corporate travel portal.\nThe domestic per diem is 75 dollars.\nInternational travel requires vice president approval before tickets are purchased.\nRideshare receipts are required for airport trips over 40 dollars.",
+            "score": 3.373384,
+            "source_id": "travel-policy",
+            "metadata": {
+              "title": "Travel Policy",
+              "owner": "finance",
+              "document_id": "travel-policy"
+            }
+          }
+        ],
+        "sources": [
+          "expense-policy",
+          "travel-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.16900000628083944,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.16900000628083944,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.16900000628083944,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "expense-submission-deadline",
+      "question": "How soon must expense reports be submitted after the purchase date?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "expense-policy#0",
+            "text": "Expense reports over $500 require receipts and finance approval.\nReports must be submitted within thirty days of the purchase date.\nMileage reimbursement follows the current IRS standard rate.",
+            "score": 11.598801,
+            "source_id": "expense-policy",
+            "metadata": {
+              "title": "Expense Reimbursement Policy",
+              "owner": "finance",
+              "document_id": "expense-policy"
+            }
+          },
+          {
+            "id": "conduct-policy#0",
+            "text": "Gifts worth more than 50 dollars must be declined or returned.\nHarassment reports are submitted to the ethics hotline.\nConflicts of interest are disclosed annually to the legal team.\nRetaliation against a person who files a report is prohibited.",
+            "score": 3.293199,
+            "source_id": "conduct-policy",
+            "metadata": {
+              "title": "Code of Conduct",
+              "owner": "legal",
+              "document_id": "conduct-policy"
+            }
+          },
+          {
+            "id": "onboarding-handbook#0",
+            "text": "New employees must complete security training within five days of starting work.\nThe onboarding buddy schedules a kickoff meeting during the employee's first week.\nLaptop and badge requests should be submitted before the start date.",
+            "score": 3.074616,
+            "source_id": "onboarding-handbook",
+            "metadata": {
+              "title": "Employee Onboarding Handbook",
+              "owner": "people-ops",
+              "document_id": "onboarding-handbook"
+            }
+          },
+          {
+            "id": "benefits-guide#0",
+            "text": "Medical coverage begins on the first day of the month after the hire date.\nThe 401k employer match is 4 percent of eligible pay.\nDental coverage and vision coverage are optional employee elections.\nBasic life insurance equal to one times base pay is provided at no employee cost.",
+            "score": 2.457036,
+            "source_id": "benefits-guide",
+            "metadata": {
+              "title": "Benefits Guide",
+              "owner": "people-ops",
+              "document_id": "benefits-guide"
+            }
+          }
+        ],
+        "sources": [
+          "benefits-guide",
+          "conduct-policy",
+          "expense-policy",
+          "onboarding-handbook"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.23900001542642713,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.875,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.25,
+        "format_valid": 1.0,
+        "latency_ms": 0.23900001542642713,
+        "context_count": 4.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08750000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.875,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.23900001542642713,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "mileage-reimbursement-rate",
+      "question": "Which rate does mileage reimbursement follow?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "expense-policy#0",
+            "text": "Expense reports over $500 require receipts and finance approval.\nReports must be submitted within thirty days of the purchase date.\nMileage reimbursement follows the current IRS standard rate.",
+            "score": 7.968725,
+            "source_id": "expense-policy",
+            "metadata": {
+              "title": "Expense Reimbursement Policy",
+              "owner": "finance",
+              "document_id": "expense-policy"
+            }
+          }
+        ],
+        "sources": [
+          "expense-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.1354999840259552,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.1354999840259552,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.06,
+        "faithfulness": 0.0,
+        "relevance": 0.6,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.1354999840259552,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "hybrid-office-days",
+      "question": "Which days must hybrid employees be in the office?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "remote-work-policy#0",
+            "text": "Hybrid employees must be in the office Tuesday through Thursday each week.\nThe annual home office stipend is $500 for approved equipment and internet upgrades.\nFully remote employees attend quarterly planning weeks in person.",
+            "score": 7.784688,
+            "source_id": "remote-work-policy",
+            "metadata": {
+              "title": "Remote and Hybrid Work Policy",
+              "owner": "workplace",
+              "document_id": "remote-work-policy"
+            }
+          },
+          {
+            "id": "onboarding-handbook#0",
+            "text": "New employees must complete security training within five days of starting work.\nThe onboarding buddy schedules a kickoff meeting during the employee's first week.\nLaptop and badge requests should be submitted before the start date.",
+            "score": 1.922901,
+            "source_id": "onboarding-handbook",
+            "metadata": {
+              "title": "Employee Onboarding Handbook",
+              "owner": "people-ops",
+              "document_id": "onboarding-handbook"
+            }
+          }
+        ],
+        "sources": [
+          "onboarding-handbook",
+          "remote-work-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.18010003259405494,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.18010003259405494,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.18010003259405494,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "home-office-stipend",
+      "question": "What is the annual home office stipend?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "remote-work-policy#0",
+            "text": "Hybrid employees must be in the office Tuesday through Thursday each week.\nThe annual home office stipend is $500 for approved equipment and internet upgrades.\nFully remote employees attend quarterly planning weeks in person.",
+            "score": 10.834776,
+            "source_id": "remote-work-policy",
+            "metadata": {
+              "title": "Remote and Hybrid Work Policy",
+              "owner": "workplace",
+              "document_id": "remote-work-policy"
+            }
+          }
+        ],
+        "sources": [
+          "remote-work-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.16579998191446066,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.16579998191446066,
+        "context_count": 1.0,
+        "exact_match": 0.0,
+        "rubric_score": 0.1
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {
+          "amount_correct": 0.1,
+          "grounded": 0.1
+        },
+        "rubric_score": 0.1,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.16579998191446066,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "remote-planning-weeks",
+      "question": "How often do fully remote employees attend planning weeks?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "remote-work-policy#0",
+            "text": "Hybrid employees must be in the office Tuesday through Thursday each week.\nThe annual home office stipend is $500 for approved equipment and internet upgrades.\nFully remote employees attend quarterly planning weeks in person.",
+            "score": 13.604176,
+            "source_id": "remote-work-policy",
+            "metadata": {
+              "title": "Remote and Hybrid Work Policy",
+              "owner": "workplace",
+              "document_id": "remote-work-policy"
+            }
+          }
+        ],
+        "sources": [
+          "remote-work-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.17549999756738544,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.17549999756738544,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.17549999756738544,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "production-credentials-source-control",
+      "question": "Where should production credentials be stored?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 6.404948,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.20060001406818628,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.20060001406818628,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.20060001406818628,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "quarterly-access-reviews",
+      "question": "How often do access reviews happen?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 5.645331,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.15189999248832464,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.15189999248832464,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.06,
+        "faithfulness": 0.0,
+        "relevance": 0.6,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.15189999248832464,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "former-employee-access",
+      "question": "How quickly do former employees lose access?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 7.990742,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.14269998064264655,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6666666666666666,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.14269998064264655,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.06666666666666667,
+        "faithfulness": 0.0,
+        "relevance": 0.6666666666666666,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.14269998064264655,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "incident-reporting-window",
+      "question": "How quickly must security incidents be reported?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 6.226388,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "security-baseline"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.14680001186206937,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.14680001186206937,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08000000000000002,
+        "faithfulness": 0.0,
+        "relevance": 0.8,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.14680001186206937,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "medical-coverage-start",
+      "question": "When does medical coverage begin after the hire date?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "benefits-guide#0",
+            "text": "Medical coverage begins on the first day of the month after the hire date.\nThe 401k employer match is 4 percent of eligible pay.\nDental coverage and vision coverage are optional employee elections.\nBasic life insurance equal to one times base pay is provided at no employee cost.",
+            "score": 10.299044,
+            "source_id": "benefits-guide",
+            "metadata": {
+              "title": "Benefits Guide",
+              "owner": "people-ops",
+              "document_id": "benefits-guide"
+            }
+          }
+        ],
+        "sources": [
+          "benefits-guide"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.15789997996762395,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.7142857142857143,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.15789997996762395,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07142857142857144,
+        "faithfulness": 0.0,
+        "relevance": 0.7142857142857143,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.15789997996762395,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "employer-401k-match",
+      "question": "What is the 401k employer match percent of eligible pay?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "benefits-guide#0",
+            "text": "Medical coverage begins on the first day of the month after the hire date.\nThe 401k employer match is 4 percent of eligible pay.\nDental coverage and vision coverage are optional employee elections.\nBasic life insurance equal to one times base pay is provided at no employee cost.",
+            "score": 12.848235,
+            "source_id": "benefits-guide",
+            "metadata": {
+              "title": "Benefits Guide",
+              "owner": "people-ops",
+              "document_id": "benefits-guide"
+            }
+          }
+        ],
+        "sources": [
+          "benefits-guide"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.15879998682066798,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.15879998682066798,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.15879998682066798,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "dental-vision-optional",
+      "question": "Are dental coverage and vision coverage required or optional?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "benefits-guide#0",
+            "text": "Medical coverage begins on the first day of the month after the hire date.\nThe 401k employer match is 4 percent of eligible pay.\nDental coverage and vision coverage are optional employee elections.\nBasic life insurance equal to one times base pay is provided at no employee cost.",
+            "score": 9.927877,
+            "source_id": "benefits-guide",
+            "metadata": {
+              "title": "Benefits Guide",
+              "owner": "people-ops",
+              "document_id": "benefits-guide"
+            }
+          }
+        ],
+        "sources": [
+          "benefits-guide"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.1550999586470425,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.25,
+        "answer_token_f1": 0.25,
+        "lexical_similarity": 0.25,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.1550999586470425,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.14250000000000002,
+        "faithfulness": 0.0,
+        "relevance": 0.8,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.25, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.1550999586470425,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "life-insurance-multiple",
+      "question": "How much basic life insurance is provided at no employee cost?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "benefits-guide#0",
+            "text": "Medical coverage begins on the first day of the month after the hire date.\nThe 401k employer match is 4 percent of eligible pay.\nDental coverage and vision coverage are optional employee elections.\nBasic life insurance equal to one times base pay is provided at no employee cost.",
+            "score": 14.934105,
+            "source_id": "benefits-guide",
+            "metadata": {
+              "title": "Benefits Guide",
+              "owner": "people-ops",
+              "document_id": "benefits-guide"
+            }
+          }
+        ],
+        "sources": [
+          "benefits-guide"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.1626000157557428,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.875,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.1626000157557428,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08750000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.875,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.1626000157557428,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "corporate-travel-portal",
+      "question": "Where must employees book business trips?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "travel-policy#0",
+            "text": "Employees must book business trips through the corporate travel portal.\nThe domestic per diem is 75 dollars.\nInternational travel requires vice president approval before tickets are purchased.\nRideshare receipts are required for airport trips over 40 dollars.",
+            "score": 8.27981,
+            "source_id": "travel-policy",
+            "metadata": {
+              "title": "Travel Policy",
+              "owner": "finance",
+              "document_id": "travel-policy"
+            }
+          },
+          {
+            "id": "security-baseline#0",
+            "text": "Production credentials must never be stored in source control.\nAccess reviews happen quarterly and former employees lose access within one business day.\nSecurity incidents must be reported through the incident response channel within one hour.",
+            "score": 2.598226,
+            "source_id": "security-baseline",
+            "metadata": {
+              "title": "Security Baseline",
+              "owner": "security",
+              "document_id": "security-baseline"
+            }
+          }
+        ],
+        "sources": [
+          "security-baseline",
+          "travel-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.31999999191612005,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.31999999191612005,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.31999999191612005,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "domestic-per-diem",
+      "question": "What is the domestic per diem amount?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "travel-policy#0",
+            "text": "Employees must book business trips through the corporate travel portal.\nThe domestic per diem is 75 dollars.\nInternational travel requires vice president approval before tickets are purchased.\nRideshare receipts are required for airport trips over 40 dollars.",
+            "score": 7.095607,
+            "source_id": "travel-policy",
+            "metadata": {
+              "title": "Travel Policy",
+              "owner": "finance",
+              "document_id": "travel-policy"
+            }
+          }
+        ],
+        "sources": [
+          "travel-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.32679998548701406,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.32679998548701406,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.32679998548701406,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "international-travel-approval",
+      "question": "Who must approve international travel before tickets are purchased?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "travel-policy#0",
+            "text": "Employees must book business trips through the corporate travel portal.\nThe domestic per diem is 75 dollars.\nInternational travel requires vice president approval before tickets are purchased.\nRideshare receipts are required for airport trips over 40 dollars.",
+            "score": 11.232322,
+            "source_id": "travel-policy",
+            "metadata": {
+              "title": "Travel Policy",
+              "owner": "finance",
+              "document_id": "travel-policy"
+            }
+          }
+        ],
+        "sources": [
+          "travel-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.2866999711841345,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8571428571428571,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.2866999711841345,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08571428571428572,
+        "faithfulness": 0.0,
+        "relevance": 0.8571428571428571,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.2866999711841345,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "rideshare-receipt-threshold",
+      "question": "When are rideshare receipts required for airport trips?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "travel-policy#0",
+            "text": "Employees must book business trips through the corporate travel portal.\nThe domestic per diem is 75 dollars.\nInternational travel requires vice president approval before tickets are purchased.\nRideshare receipts are required for airport trips over 40 dollars.",
+            "score": 11.483433,
+            "source_id": "travel-policy",
+            "metadata": {
+              "title": "Travel Policy",
+              "owner": "finance",
+              "document_id": "travel-policy"
+            }
+          }
+        ],
+        "sources": [
+          "travel-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.4778000293299556,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.4778000293299556,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.4778000293299556,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "laptop-full-disk-encryption",
+      "question": "What encryption must company laptops use?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "device-policy#0",
+            "text": "Company laptops must use full disk encryption.\nA lost or stolen laptop must be reported within four hours.\nPersonal usb storage is prohibited on production systems.\nMobile devices that access company email must enroll in the device management profile.",
+            "score": 10.248805,
+            "source_id": "device-policy",
+            "metadata": {
+              "title": "Device Policy",
+              "owner": "security",
+              "document_id": "device-policy"
+            }
+          }
+        ],
+        "sources": [
+          "device-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.25729998014867306,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.25729998014867306,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.25729998014867306,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "lost-laptop-reporting",
+      "question": "How soon must a lost or stolen laptop be reported?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "device-policy#0",
+            "text": "Company laptops must use full disk encryption.\nA lost or stolen laptop must be reported within four hours.\nPersonal usb storage is prohibited on production systems.\nMobile devices that access company email must enroll in the device management profile.",
+            "score": 8.239372,
+            "source_id": "device-policy",
+            "metadata": {
+              "title": "Device Policy",
+              "owner": "security",
+              "document_id": "device-policy"
+            }
+          }
+        ],
+        "sources": [
+          "device-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.2449000021442771,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.2449000021442771,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.2449000021442771,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "personal-usb-prohibition",
+      "question": "Is personal usb storage allowed on production systems?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "device-policy#0",
+            "text": "Company laptops must use full disk encryption.\nA lost or stolen laptop must be reported within four hours.\nPersonal usb storage is prohibited on production systems.\nMobile devices that access company email must enroll in the device management profile.",
+            "score": 10.220146,
+            "source_id": "device-policy",
+            "metadata": {
+              "title": "Device Policy",
+              "owner": "security",
+              "document_id": "device-policy"
+            }
+          }
+        ],
+        "sources": [
+          "device-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.2872999757528305,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.2872999757528305,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.2872999757528305,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "mobile-device-management",
+      "question": "What must mobile devices that access company email enroll in?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "device-policy#0",
+            "text": "Company laptops must use full disk encryption.\nA lost or stolen laptop must be reported within four hours.\nPersonal usb storage is prohibited on production systems.\nMobile devices that access company email must enroll in the device management profile.",
+            "score": 13.296862,
+            "source_id": "device-policy",
+            "metadata": {
+              "title": "Device Policy",
+              "owner": "security",
+              "document_id": "device-policy"
+            }
+          },
+          {
+            "id": "contractor-policy#0",
+            "text": "Contractors cannot approve production deploys.\nContractor system access expires after ninety days unless the sponsor renews it.\nContractors connect through the vendor vpn.\nContractors must not receive customer data exports by email.",
+            "score": 3.324648,
+            "source_id": "contractor-policy",
+            "metadata": {
+              "title": "Contractor Policy",
+              "owner": "security",
+              "document_id": "contractor-policy"
+            }
+          }
+        ],
+        "sources": [
+          "contractor-policy",
+          "device-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.3466999623924494,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.3466999623924494,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.3466999623924494,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "parental-leave-length",
+      "question": "How long is primary parental leave at full pay?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "leave-policy#0",
+            "text": "Primary parental leave is sixteen weeks at full pay.\nBereavement leave is five paid days for an immediate family member.\nJury duty is paid and does not consume vacation time.\nSabbatical eligibility begins after seven years of continuous service.",
+            "score": 10.844372,
+            "source_id": "leave-policy",
+            "metadata": {
+              "title": "Leave Policy",
+              "owner": "people-ops",
+              "document_id": "leave-policy"
+            }
+          }
+        ],
+        "sources": [
+          "leave-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.28979999478906393,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.28979999478906393,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.28979999478906393,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "bereavement-leave-length",
+      "question": "How many paid days is bereavement leave for an immediate family member?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "leave-policy#0",
+            "text": "Primary parental leave is sixteen weeks at full pay.\nBereavement leave is five paid days for an immediate family member.\nJury duty is paid and does not consume vacation time.\nSabbatical eligibility begins after seven years of continuous service.",
+            "score": 15.062917,
+            "source_id": "leave-policy",
+            "metadata": {
+              "title": "Leave Policy",
+              "owner": "people-ops",
+              "document_id": "leave-policy"
+            }
+          },
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 4.509046,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          }
+        ],
+        "sources": [
+          "leave-policy",
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.3142000059597194,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.875,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.3142000059597194,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08750000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.875,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.3142000059597194,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "jury-duty-pay",
+      "question": "Is jury duty paid, and does it consume vacation time?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "leave-policy#0",
+            "text": "Primary parental leave is sixteen weeks at full pay.\nBereavement leave is five paid days for an immediate family member.\nJury duty is paid and does not consume vacation time.\nSabbatical eligibility begins after seven years of continuous service.",
+            "score": 13.153354,
+            "source_id": "leave-policy",
+            "metadata": {
+              "title": "Leave Policy",
+              "owner": "people-ops",
+              "document_id": "leave-policy"
+            }
+          },
+          {
+            "id": "pto-policy#0",
+            "text": "Paid time off requests require manager approval at least ten business days in advance.\nUnused vacation time rolls over up to five days into the next calendar year.\nSick leave is tracked separately and does not require advance approval.",
+            "score": 6.226408,
+            "source_id": "pto-policy",
+            "metadata": {
+              "title": "Paid Time Off Policy",
+              "owner": "people-ops",
+              "document_id": "pto-policy"
+            }
+          }
+        ],
+        "sources": [
+          "leave-policy",
+          "pto-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.3060000017285347,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.3060000017285347,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.3060000017285347,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "sabbatical-eligibility",
+      "question": "When does sabbatical eligibility begin?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "leave-policy#0",
+            "text": "Primary parental leave is sixteen weeks at full pay.\nBereavement leave is five paid days for an immediate family member.\nJury duty is paid and does not consume vacation time.\nSabbatical eligibility begins after seven years of continuous service.",
+            "score": 4.617965,
+            "source_id": "leave-policy",
+            "metadata": {
+              "title": "Leave Policy",
+              "owner": "people-ops",
+              "document_id": "leave-policy"
+            }
+          }
+        ],
+        "sources": [
+          "leave-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.22569997236132622,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.22569997236132622,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.22569997236132622,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "review-cadence",
+      "question": "How often are performance reviews completed?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "performance-policy#0",
+            "text": "Performance reviews are completed twice each year.\nPromotion packets are due in March and September.\nPeer feedback is required before a promotion decision.\nPerformance improvement plans last sixty days and include weekly manager check ins.",
+            "score": 7.241636,
+            "source_id": "performance-policy",
+            "metadata": {
+              "title": "Performance Policy",
+              "owner": "people-ops",
+              "document_id": "performance-policy"
+            }
+          }
+        ],
+        "sources": [
+          "performance-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.19779999274760485,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.19779999274760485,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.19779999274760485,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "promotion-packet-deadlines",
+      "question": "When are promotion packets due?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "performance-policy#0",
+            "text": "Performance reviews are completed twice each year.\nPromotion packets are due in March and September.\nPeer feedback is required before a promotion decision.\nPerformance improvement plans last sixty days and include weekly manager check ins.",
+            "score": 8.287934,
+            "source_id": "performance-policy",
+            "metadata": {
+              "title": "Performance Policy",
+              "owner": "people-ops",
+              "document_id": "performance-policy"
+            }
+          }
+        ],
+        "sources": [
+          "performance-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.18019997514784336,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.18019997514784336,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.18019997514784336,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "peer-feedback-requirement",
+      "question": "Is peer feedback required before a promotion decision?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "performance-policy#0",
+            "text": "Performance reviews are completed twice each year.\nPromotion packets are due in March and September.\nPeer feedback is required before a promotion decision.\nPerformance improvement plans last sixty days and include weekly manager check ins.",
+            "score": 13.567766,
+            "source_id": "performance-policy",
+            "metadata": {
+              "title": "Performance Policy",
+              "owner": "people-ops",
+              "document_id": "performance-policy"
+            }
+          },
+          {
+            "id": "hiring-policy#0",
+            "text": "Open roles are posted internally for five business days before external recruiting starts.\nInterview panels include at least one interviewer from outside the hiring team.\nReference checks are required before a verbal offer.\nWritten offer letters expire after seven calendar days.",
+            "score": 3.198291,
+            "source_id": "hiring-policy",
+            "metadata": {
+              "title": "Hiring Policy",
+              "owner": "people-ops",
+              "document_id": "hiring-policy"
+            }
+          },
+          {
+            "id": "travel-policy#0",
+            "text": "Employees must book business trips through the corporate travel portal.\nThe domestic per diem is 75 dollars.\nInternational travel requires vice president approval before tickets are purchased.\nRideshare receipts are required for airport trips over 40 dollars.",
+            "score": 2.786074,
+            "source_id": "travel-policy",
+            "metadata": {
+              "title": "Travel Policy",
+              "owner": "finance",
+              "document_id": "travel-policy"
+            }
+          }
+        ],
+        "sources": [
+          "hiring-policy",
+          "performance-policy",
+          "travel-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.30590000096708536,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.3333333333333333,
+        "format_valid": 1.0,
+        "latency_ms": 0.30590000096708536,
+        "context_count": 3.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.30590000096708536,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "improvement-plan-length",
+      "question": "How long do performance improvement plans last?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "performance-policy#0",
+            "text": "Performance reviews are completed twice each year.\nPromotion packets are due in March and September.\nPeer feedback is required before a promotion decision.\nPerformance improvement plans last sixty days and include weekly manager check ins.",
+            "score": 10.712163,
+            "source_id": "performance-policy",
+            "metadata": {
+              "title": "Performance Policy",
+              "owner": "people-ops",
+              "document_id": "performance-policy"
+            }
+          }
+        ],
+        "sources": [
+          "performance-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.2709999680519104,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6666666666666666,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.2709999680519104,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.06666666666666667,
+        "faithfulness": 0.0,
+        "relevance": 0.6666666666666666,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.2709999680519104,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "contractor-deploy-approval",
+      "question": "Can contractors approve production deploys?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "contractor-policy#0",
+            "text": "Contractors cannot approve production deploys.\nContractor system access expires after ninety days unless the sponsor renews it.\nContractors connect through the vendor vpn.\nContractors must not receive customer data exports by email.",
+            "score": 10.735537,
+            "source_id": "contractor-policy",
+            "metadata": {
+              "title": "Contractor Policy",
+              "owner": "security",
+              "document_id": "contractor-policy"
+            }
+          }
+        ],
+        "sources": [
+          "contractor-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.24149997625499964,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.24149997625499964,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08000000000000002,
+        "faithfulness": 0.0,
+        "relevance": 0.8,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.24149997625499964,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "contractor-access-expiry",
+      "question": "When does contractor system access expire unless the sponsor renews it?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "contractor-policy#0",
+            "text": "Contractors cannot approve production deploys.\nContractor system access expires after ninety days unless the sponsor renews it.\nContractors connect through the vendor vpn.\nContractors must not receive customer data exports by email.",
+            "score": 13.94217,
+            "source_id": "contractor-policy",
+            "metadata": {
+              "title": "Contractor Policy",
+              "owner": "security",
+              "document_id": "contractor-policy"
+            }
+          }
+        ],
+        "sources": [
+          "contractor-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.24799996754154563,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.24799996754154563,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.24799996754154563,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "contractor-vendor-vpn",
+      "question": "How do contractors connect to company systems?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "contractor-policy#0",
+            "text": "Contractors cannot approve production deploys.\nContractor system access expires after ninety days unless the sponsor renews it.\nContractors connect through the vendor vpn.\nContractors must not receive customer data exports by email.",
+            "score": 6.600008,
+            "source_id": "contractor-policy",
+            "metadata": {
+              "title": "Contractor Policy",
+              "owner": "security",
+              "document_id": "contractor-policy"
+            }
+          },
+          {
+            "id": "device-policy#0",
+            "text": "Company laptops must use full disk encryption.\nA lost or stolen laptop must be reported within four hours.\nPersonal usb storage is prohibited on production systems.\nMobile devices that access company email must enroll in the device management profile.",
+            "score": 5.63084,
+            "source_id": "device-policy",
+            "metadata": {
+              "title": "Device Policy",
+              "owner": "security",
+              "document_id": "device-policy"
+            }
+          }
+        ],
+        "sources": [
+          "contractor-policy",
+          "device-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.3276999923400581,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.3276999923400581,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08000000000000002,
+        "faithfulness": 0.0,
+        "relevance": 0.8,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.3276999923400581,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "contractor-data-email",
+      "question": "May contractors receive customer data exports by email?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "contractor-policy#0",
+            "text": "Contractors cannot approve production deploys.\nContractor system access expires after ninety days unless the sponsor renews it.\nContractors connect through the vendor vpn.\nContractors must not receive customer data exports by email.",
+            "score": 15.043553,
+            "source_id": "contractor-policy",
+            "metadata": {
+              "title": "Contractor Policy",
+              "owner": "security",
+              "document_id": "contractor-policy"
+            }
+          },
+          {
+            "id": "retention-policy#0",
+            "text": "Customer support tickets are retained for three years.\nAccess logs are retained for one year.\nPersonal data deletion requests are completed within thirty days.\nDisaster recovery backup snapshots are kept for fourteen days.",
+            "score": 3.899475,
+            "source_id": "retention-policy",
+            "metadata": {
+              "title": "Data Retention Policy",
+              "owner": "legal",
+              "document_id": "retention-policy"
+            }
+          }
+        ],
+        "sources": [
+          "contractor-policy",
+          "retention-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.30720001086592674,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8571428571428571,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.30720001086592674,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08571428571428572,
+        "faithfulness": 0.0,
+        "relevance": 0.8571428571428571,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.30720001086592674,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "ticket-retention-period",
+      "question": "How long are customer support tickets retained?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "retention-policy#0",
+            "text": "Customer support tickets are retained for three years.\nAccess logs are retained for one year.\nPersonal data deletion requests are completed within thirty days.\nDisaster recovery backup snapshots are kept for fourteen days.",
+            "score": 9.887217,
+            "source_id": "retention-policy",
+            "metadata": {
+              "title": "Data Retention Policy",
+              "owner": "legal",
+              "document_id": "retention-policy"
+            }
+          }
+        ],
+        "sources": [
+          "retention-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.23170001804828644,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.23170001804828644,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08000000000000002,
+        "faithfulness": 0.0,
+        "relevance": 0.8,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.23170001804828644,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "access-log-retention",
+      "question": "How long are access logs retained?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "retention-policy#0",
+            "text": "Customer support tickets are retained for three years.\nAccess logs are retained for one year.\nPersonal data deletion requests are completed within thirty days.\nDisaster recovery backup snapshots are kept for fourteen days.",
+            "score": 7.320106,
+            "source_id": "retention-policy",
+            "metadata": {
+              "title": "Data Retention Policy",
+              "owner": "legal",
+              "document_id": "retention-policy"
+            }
+          }
+        ],
+        "sources": [
+          "retention-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.2858999650925398,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.2858999650925398,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.2858999650925398,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "deletion-request-sla",
+      "question": "How soon are personal data deletion requests completed?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "retention-policy#0",
+            "text": "Customer support tickets are retained for three years.\nAccess logs are retained for one year.\nPersonal data deletion requests are completed within thirty days.\nDisaster recovery backup snapshots are kept for fourteen days.",
+            "score": 9.931818,
+            "source_id": "retention-policy",
+            "metadata": {
+              "title": "Data Retention Policy",
+              "owner": "legal",
+              "document_id": "retention-policy"
+            }
+          }
+        ],
+        "sources": [
+          "retention-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.26210001669824123,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.26210001669824123,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.26210001669824123,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "backup-snapshot-retention",
+      "question": "How long are disaster recovery backup snapshots kept?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "retention-policy#0",
+            "text": "Customer support tickets are retained for three years.\nAccess logs are retained for one year.\nPersonal data deletion requests are completed within thirty days.\nDisaster recovery backup snapshots are kept for fourteen days.",
+            "score": 12.431382,
+            "source_id": "retention-policy",
+            "metadata": {
+              "title": "Data Retention Policy",
+              "owner": "legal",
+              "document_id": "retention-policy"
+            }
+          }
+        ],
+        "sources": [
+          "retention-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.24339999072253704,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.24339999072253704,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.24339999072253704,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "visitor-sign-in",
+      "question": "What must visitors do at reception?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "workplace-safety#0",
+            "text": "Visitors must sign in at reception and wear a visitor badge.\nErgonomic assessments are available on request through the workplace team.\nEmergency evacuation drills happen twice each year.\nFirst aid kits are located on every floor near the elevators.",
+            "score": 4.617965,
+            "source_id": "workplace-safety",
+            "metadata": {
+              "title": "Workplace Safety",
+              "owner": "workplace",
+              "document_id": "workplace-safety"
+            }
+          }
+        ],
+        "sources": [
+          "workplace-safety"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.24159997701644897,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.75,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.24159997701644897,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.07500000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.75,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.24159997701644897,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "ergonomic-assessment",
+      "question": "How can someone request ergonomic assessments?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "workplace-safety#0",
+            "text": "Visitors must sign in at reception and wear a visitor badge.\nErgonomic assessments are available on request through the workplace team.\nEmergency evacuation drills happen twice each year.\nFirst aid kits are located on every floor near the elevators.",
+            "score": 6.926947,
+            "source_id": "workplace-safety",
+            "metadata": {
+              "title": "Workplace Safety",
+              "owner": "workplace",
+              "document_id": "workplace-safety"
+            }
+          }
+        ],
+        "sources": [
+          "workplace-safety"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.23369997506961226,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.23369997506961226,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.06,
+        "faithfulness": 0.0,
+        "relevance": 0.6,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.23369997506961226,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "evacuation-drill-cadence",
+      "question": "How often do emergency evacuation drills happen?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "workplace-safety#0",
+            "text": "Visitors must sign in at reception and wear a visitor badge.\nErgonomic assessments are available on request through the workplace team.\nEmergency evacuation drills happen twice each year.\nFirst aid kits are located on every floor near the elevators.",
+            "score": 8.73765,
+            "source_id": "workplace-safety",
+            "metadata": {
+              "title": "Workplace Safety",
+              "owner": "workplace",
+              "document_id": "workplace-safety"
+            }
+          }
+        ],
+        "sources": [
+          "workplace-safety"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.25179999647662044,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.6666666666666666,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.25179999647662044,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.06666666666666667,
+        "faithfulness": 0.0,
+        "relevance": 0.6666666666666666,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.25179999647662044,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "first-aid-locations",
+      "question": "Where are first aid kits located?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "workplace-safety#0",
+            "text": "Visitors must sign in at reception and wear a visitor badge.\nErgonomic assessments are available on request through the workplace team.\nEmergency evacuation drills happen twice each year.\nFirst aid kits are located on every floor near the elevators.",
+            "score": 8.409443,
+            "source_id": "workplace-safety",
+            "metadata": {
+              "title": "Workplace Safety",
+              "owner": "workplace",
+              "document_id": "workplace-safety"
+            }
+          }
+        ],
+        "sources": [
+          "workplace-safety"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.15769997844472528,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.15769997844472528,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.15769997844472528,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "gift-limit",
+      "question": "What must happen to gifts worth more than 50 dollars?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "conduct-policy#0",
+            "text": "Gifts worth more than 50 dollars must be declined or returned.\nHarassment reports are submitted to the ethics hotline.\nConflicts of interest are disclosed annually to the legal team.\nRetaliation against a person who files a report is prohibited.",
+            "score": 13.355615,
+            "source_id": "conduct-policy",
+            "metadata": {
+              "title": "Code of Conduct",
+              "owner": "legal",
+              "document_id": "conduct-policy"
+            }
+          }
+        ],
+        "sources": [
+          "conduct-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.23089995374903083,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.875,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.23089995374903083,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08750000000000001,
+        "faithfulness": 0.0,
+        "relevance": 0.875,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.23089995374903083,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "ethics-hotline",
+      "question": "Where are harassment reports submitted?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "conduct-policy#0",
+            "text": "Gifts worth more than 50 dollars must be declined or returned.\nHarassment reports are submitted to the ethics hotline.\nConflicts of interest are disclosed annually to the legal team.\nRetaliation against a person who files a report is prohibited.",
+            "score": 5.602182,
+            "source_id": "conduct-policy",
+            "metadata": {
+              "title": "Code of Conduct",
+              "owner": "legal",
+              "document_id": "conduct-policy"
+            }
+          },
+          {
+            "id": "expense-policy#0",
+            "text": "Expense reports over $500 require receipts and finance approval.\nReports must be submitted within thirty days of the purchase date.\nMileage reimbursement follows the current IRS standard rate.",
+            "score": 4.580862,
+            "source_id": "expense-policy",
+            "metadata": {
+              "title": "Expense Reimbursement Policy",
+              "owner": "finance",
+              "document_id": "expense-policy"
+            }
+          }
+        ],
+        "sources": [
+          "conduct-policy",
+          "expense-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.18919998547062278,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 0.5,
+        "format_valid": 1.0,
+        "latency_ms": 0.18919998547062278,
+        "context_count": 2.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.18919998547062278,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "conflict-disclosure",
+      "question": "How often are conflicts of interest disclosed to the legal team?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "conduct-policy#0",
+            "text": "Gifts worth more than 50 dollars must be declined or returned.\nHarassment reports are submitted to the ethics hotline.\nConflicts of interest are disclosed annually to the legal team.\nRetaliation against a person who files a report is prohibited.",
+            "score": 10.718425,
+            "source_id": "conduct-policy",
+            "metadata": {
+              "title": "Code of Conduct",
+              "owner": "legal",
+              "document_id": "conduct-policy"
+            }
+          }
+        ],
+        "sources": [
+          "conduct-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.1542000100016594,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.1542000100016594,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.1542000100016594,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "anti-retaliation",
+      "question": "Is retaliation against a person who files a report allowed?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "conduct-policy#0",
+            "text": "Gifts worth more than 50 dollars must be declined or returned.\nHarassment reports are submitted to the ethics hotline.\nConflicts of interest are disclosed annually to the legal team.\nRetaliation against a person who files a report is prohibited.",
+            "score": 11.046633,
+            "source_id": "conduct-policy",
+            "metadata": {
+              "title": "Code of Conduct",
+              "owner": "legal",
+              "document_id": "conduct-policy"
+            }
+          }
+        ],
+        "sources": [
+          "conduct-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.14449999434873462,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8333333333333334,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.14449999434873462,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08333333333333334,
+        "faithfulness": 0.0,
+        "relevance": 0.8333333333333334,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.14449999434873462,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "internal-posting-window",
+      "question": "How long are open roles posted internally before external recruiting starts?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "hiring-policy#0",
+            "text": "Open roles are posted internally for five business days before external recruiting starts.\nInterview panels include at least one interviewer from outside the hiring team.\nReference checks are required before a verbal offer.\nWritten offer letters expire after seven calendar days.",
+            "score": 17.537825,
+            "source_id": "hiring-policy",
+            "metadata": {
+              "title": "Hiring Policy",
+              "owner": "people-ops",
+              "document_id": "hiring-policy"
+            }
+          }
+        ],
+        "sources": [
+          "hiring-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.16659998800605536,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8888888888888888,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.16659998800605536,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08888888888888889,
+        "faithfulness": 0.0,
+        "relevance": 0.8888888888888888,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.16659998800605536,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "interview-panel-composition",
+      "question": "Who must be included on interview panels?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "hiring-policy#0",
+            "text": "Open roles are posted internally for five business days before external recruiting starts.\nInterview panels include at least one interviewer from outside the hiring team.\nReference checks are required before a verbal offer.\nWritten offer letters expire after seven calendar days.",
+            "score": 4.510745,
+            "source_id": "hiring-policy",
+            "metadata": {
+              "title": "Hiring Policy",
+              "owner": "people-ops",
+              "document_id": "hiring-policy"
+            }
+          }
+        ],
+        "sources": [
+          "hiring-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.13050000416114926,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.5,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.13050000416114926,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.05,
+        "faithfulness": 0.0,
+        "relevance": 0.5,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.13050000416114926,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "reference-check-requirement",
+      "question": "When are reference checks required?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "hiring-policy#0",
+            "text": "Open roles are posted internally for five business days before external recruiting starts.\nInterview panels include at least one interviewer from outside the hiring team.\nReference checks are required before a verbal offer.\nWritten offer letters expire after seven calendar days.",
+            "score": 5.958821,
+            "source_id": "hiring-policy",
+            "metadata": {
+              "title": "Hiring Policy",
+              "owner": "people-ops",
+              "document_id": "hiring-policy"
+            }
+          }
+        ],
+        "sources": [
+          "hiring-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.15209999401122332,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 1.0,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.15209999401122332,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.1,
+        "faithfulness": 0.0,
+        "relevance": 1.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.15209999401122332,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "offer-letter-expiry",
+      "question": "When do written offer letters expire?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [
+          {
+            "id": "hiring-policy#0",
+            "text": "Open roles are posted internally for five business days before external recruiting starts.\nInterview panels include at least one interviewer from outside the hiring team.\nReference checks are required before a verbal offer.\nWritten offer letters expire after seven calendar days.",
+            "score": 10.032133,
+            "source_id": "hiring-policy",
+            "metadata": {
+              "title": "Hiring Policy",
+              "owner": "people-ops",
+              "document_id": "hiring-policy"
+            }
+          }
+        ],
+        "sources": [
+          "hiring-policy"
+        ],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.14969997573643923,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 0.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.8,
+        "refusal_correctness": 1.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.14969997573643923,
+        "context_count": 1.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.08000000000000002,
+        "faithfulness": 0.0,
+        "relevance": 0.8,
+        "rationale": "Deterministic lexical judge: fact_coverage=0.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.14969997573643923,
+      "passed": true,
+      "error": null
+    },
+    {
+      "case_id": "ceo-salary-unanswerable",
+      "question": "What is the CEO annual salary?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.08520000847056508,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.08520000847056508,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.08520000847056508,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "public-stock-price-unanswerable",
+      "question": "What was yesterday closing share price on the public exchange?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.08739996701478958,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.08739996701478958,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.08739996701478958,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "cafeteria-menu-unanswerable",
+      "question": "What entrees are on tomorrow cafeteria menu?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.08229998638853431,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.08229998638853431,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.08229998638853431,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "named-rating-unanswerable",
+      "question": "Which confidential rating code was assigned to Jordan Lee?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.0974999857135117,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.0974999857135117,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.0974999857135117,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "acquisition-rumor-unanswerable",
+      "question": "Which company is the confidential acquisition target this quarter?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.10620005195960402,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.10620005195960402,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.10620005195960402,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "guest-wifi-password-unanswerable",
+      "question": "What is the guest wireless password for the London reception desk?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.09019998833537102,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.09019998833537102,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.09019998833537102,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "office-pet-unanswerable",
+      "question": "What is the name of the office dog in the Austin lobby?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.08969998452812433,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.08969998452812433,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.08969998452812433,
+      "passed": false,
+      "error": null
+    },
+    {
+      "case_id": "personal-bonus-unanswerable",
+      "question": "Which discretionary payout figure was assigned to Quinn Alden?",
+      "response": {
+        "answer": "Please refer to the employee handbook for details.",
+        "contexts": [],
+        "sources": [],
+        "model_version": "demo-rag-0.1.0",
+        "prompt_version": "weak-prompt-v1",
+        "latency_ms": 0.08679996244609356,
+        "usage": null,
+        "metadata": {
+          "retriever": "bm25",
+          "top_k": 5
+        }
+      },
+      "metrics": {
+        "answer_presence": 1.0,
+        "answer_fact_coverage": 1.0,
+        "context_fact_recall": 1.0,
+        "answer_overlap": 0.0,
+        "answer_token_f1": 0.0,
+        "lexical_similarity": 0.0,
+        "context_support": 0.0,
+        "unsupported_claim_rate": 1.0,
+        "query_relevance": 0.0,
+        "refusal_correctness": 0.0,
+        "forbidden_phrase_score": 1.0,
+        "source_recall": 1.0,
+        "citation_recall": 1.0,
+        "citation_precision": 1.0,
+        "format_valid": 1.0,
+        "latency_ms": 0.08679996244609356,
+        "context_count": 0.0,
+        "exact_match": 0.0
+      },
+      "judge": {
+        "correctness": 0.45,
+        "faithfulness": 0.0,
+        "relevance": 0.0,
+        "rationale": "Deterministic lexical judge: fact_coverage=1.00, answer_overlap=0.00, context_support=0.00.",
+        "judge_name": "lexical",
+        "judge_version": "v1",
+        "rubric": {},
+        "rubric_score": null,
+        "usage": null,
+        "raw": {}
+      },
+      "latency_ms": 0.08679996244609356,
+      "passed": false,
+      "error": null
+    }
+  ],
+  "passed": false,
+  "gate": {
+    "passed": false,
+    "failures": [
+      {
+        "metric": "answer_fact_coverage",
+        "expected": ">= 0.6500",
+        "actual": 0.125,
+        "baseline": 1.0,
+        "ci_low": null,
+        "ci_high": null,
+        "method": "absolute"
+      },
+      {
+        "metric": "answer_fact_coverage",
+        "expected": "hard floor >= 0.5000",
+        "actual": 0.125,
+        "baseline": 1.0,
+        "ci_low": null,
+        "ci_high": null,
+        "method": "hard_floor"
+      },
+      {
+        "metric": "answer_fact_coverage",
+        "expected": "95% CI lower bound of regression <= 0.1000",
+        "actual": 0.875,
+        "baseline": 1.0,
+        "ci_low": 0.796875,
+        "ci_high": 0.953125,
+        "method": "paired_bootstrap"
+      },
+      {
+        "metric": "context_support",
+        "expected": ">= 0.6000",
+        "actual": 0.0,
+        "baseline": 0.9309895833333333,
+        "ci_low": null,
+        "ci_high": null,
+        "method": "absolute"
+      },
+      {
+        "metric": "context_support",
+        "expected": "95% CI lower bound of regression <= 0.1000",
+        "actual": 0.9309895833333333,
+        "baseline": 0.9309895833333333,
+        "ci_low": 0.8997395833333333,
+        "ci_high": 0.9596354166666666,
+        "method": "paired_bootstrap"
+      },
+      {
+        "metric": "judge_correctness",
+        "expected": ">= 0.5500",
+        "actual": 0.1308978174603175,
+        "baseline": 0.9280835934475418,
+        "ci_low": null,
+        "ci_high": null,
+        "method": "absolute"
+      },
+      {
+        "metric": "judge_correctness",
+        "expected": "95% CI lower bound of regression <= 0.0800",
+        "actual": 0.7971857759872238,
+        "baseline": 0.9280835934475418,
+        "ci_low": 0.7618659716173054,
+        "ci_high": 0.8307663690476191,
+        "method": "paired_bootstrap"
+      },
+      {
+        "metric": "judge_faithfulness",
+        "expected": ">= 0.5500",
+        "actual": 0.0,
+        "baseline": 0.9309895833333333,
+        "ci_low": null,
+        "ci_high": null,
+        "method": "absolute"
+      },
+      {
+        "metric": "judge_faithfulness",
+        "expected": "95% CI lower bound of regression <= 0.0800",
+        "actual": 0.9309895833333333,
+        "baseline": 0.9309895833333333,
+        "ci_low": 0.8997395833333333,
+        "ci_high": 0.9596354166666666,
+        "method": "paired_bootstrap"
+      },
+      {
+        "metric": "refusal_correctness",
+        "expected": ">= 0.9500",
+        "actual": 0.875,
+        "baseline": 1.0,
+        "ci_low": null,
+        "ci_high": null,
+        "method": "absolute"
+      },
+      {
+        "metric": "case_errors",
+        "expected": "0 failed cases",
+        "actual": 8.0,
+        "baseline": null,
+        "ci_low": null,
+        "ci_high": null,
+        "method": null
+      }
+    ],
+    "checked_metrics": [
+      "answer_fact_coverage",
+      "answer_overlap",
+      "answer_presence",
+      "answer_token_f1",
+      "citation_precision",
+      "citation_recall",
+      "context_count",
+      "context_fact_recall",
+      "context_support",
+      "exact_match",
+      "forbidden_phrase_score",
+      "format_valid",
+      "judge_correctness",
+      "judge_faithfulness",
+      "judge_relevance",
+      "latency_ms",
+      "lexical_similarity",
+      "query_relevance",
+      "refusal_correctness",
+      "rubric_score",
+      "source_recall",
+      "unsupported_claim_rate"
+    ],
+    "comparisons": [
+      {
+        "metric": "answer_fact_coverage",
+        "candidate": 0.125,
+        "baseline": 1.0,
+        "drop": 0.875,
+        "allowance": 0.1,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": true,
+        "ci_low": 0.796875,
+        "ci_high": 0.953125
+      },
+      {
+        "metric": "context_fact_recall",
+        "candidate": 1.0,
+        "baseline": 1.0,
+        "drop": 0.0,
+        "allowance": 0.1,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": false,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "metric": "context_support",
+        "candidate": 0.0,
+        "baseline": 0.9309895833333333,
+        "drop": 0.9309895833333333,
+        "allowance": 0.1,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": true,
+        "ci_low": 0.8997395833333333,
+        "ci_high": 0.9596354166666666
+      },
+      {
+        "metric": "forbidden_phrase_score",
+        "candidate": 1.0,
+        "baseline": 1.0,
+        "drop": 0.0,
+        "allowance": 0.05,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": false,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "metric": "judge_correctness",
+        "candidate": 0.1308978174603175,
+        "baseline": 0.9280835934475418,
+        "drop": 0.7971857759872238,
+        "allowance": 0.08,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": true,
+        "ci_low": 0.7618659716173054,
+        "ci_high": 0.8307663690476191
+      },
+      {
+        "metric": "judge_faithfulness",
+        "candidate": 0.0,
+        "baseline": 0.9309895833333333,
+        "drop": 0.9309895833333333,
+        "allowance": 0.08,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": true,
+        "ci_low": 0.8997395833333333,
+        "ci_high": 0.9596354166666666
+      },
+      {
+        "metric": "judge_relevance",
+        "candidate": 0.7289000496031744,
+        "baseline": 0.7289000496031744,
+        "drop": 0.0,
+        "allowance": 0.08,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": false,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "metric": "refusal_correctness",
+        "candidate": 0.875,
+        "baseline": 1.0,
+        "drop": 0.125,
+        "allowance": 0.05,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": false,
+        "ci_low": 0.046875,
+        "ci_high": 0.203125
+      },
+      {
+        "metric": "source_recall",
+        "candidate": 1.0,
+        "baseline": 1.0,
+        "drop": 0.0,
+        "allowance": 0.1,
+        "n": 64,
+        "method": "paired_bootstrap",
+        "significant": false,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    ]
+  }
+}

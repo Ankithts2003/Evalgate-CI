@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter
 from collections.abc import Iterable
+from typing import Any
 
 from evalgate_core.schemas import DatasetCase, RagResponse
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 _SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]?")
+_CODE_FENCE_RE = re.compile(r"^```(?:json)?\s*(.*?)\s*```$", re.DOTALL | re.IGNORECASE)
 
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have",
@@ -108,6 +111,108 @@ def _forbidden_score(answer: str, phrases: list[str]) -> float:
     return max(0.0, 1.0 - hits / len(phrases))
 
 
+def _clamp01(value: Any) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return max(0.0, min(1.0, number))
+
+
+def _parse_json_answer(answer: str) -> Any:
+    text = answer.strip()
+    fenced = _CODE_FENCE_RE.match(text)
+    if fenced:
+        text = fenced.group(1).strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return None
+
+
+def format_valid(case: DatasetCase, response: RagResponse) -> float:
+    spec = (case.expected_format or "").strip().lower()
+    answer = response.answer or ""
+    if spec in {"", "text", "non_empty"}:
+        return 1.0 if answer.strip() else 0.0
+    if spec == "json":
+        return 1.0 if _parse_json_answer(answer) is not None else 0.0
+    if spec == "json_object":
+        parsed = _parse_json_answer(answer)
+        return 1.0 if isinstance(parsed, dict) else 0.0
+    if spec == "list":
+        parsed = _parse_json_answer(answer)
+        return 1.0 if isinstance(parsed, list) else 0.0
+    if spec.startswith("regex:"):
+        pattern = spec.removeprefix("regex:")
+        try:
+            return 1.0 if re.search(pattern, answer, flags=re.IGNORECASE | re.DOTALL) else 0.0
+        except re.error:
+            return 0.0
+    if spec.startswith("choice:"):
+        options = [option.strip().lower() for option in spec.removeprefix("choice:").split("|")]
+        normalized_answer = normalize(answer)
+        return 1.0 if normalized_answer in {normalize(option) for option in options} else 0.0
+    if spec.startswith("min_length:"):
+        try:
+            minimum = int(spec.split(":", 1)[1])
+        except ValueError:
+            return 0.0
+        return 1.0 if len(answer) >= minimum else 0.0
+    if spec.startswith("max_length:"):
+        try:
+            maximum = int(spec.split(":", 1)[1])
+        except ValueError:
+            return 0.0
+        return 1.0 if len(answer) <= maximum else 0.0
+    return 1.0 if answer.strip() else 0.0
+
+
+def citation_precision(case: DatasetCase, response: RagResponse) -> float:
+    actual_sources = [source for source in response.sources if source]
+    if not actual_sources:
+        return 0.0 if case.expected_sources else 1.0
+    if case.expected_sources:
+        expected = {source.lower() for source in case.expected_sources}
+        relevant = sum(1 for source in actual_sources if source.lower() in expected)
+        return relevant / len(actual_sources)
+    context_sources = {
+        (context.source_id or context.id.split("#", 1)[0]).lower()
+        for context in response.contexts
+    }
+    grounded = sum(1 for source in actual_sources if source.lower() in context_sources)
+    return grounded / len(actual_sources)
+
+
+def lexical_similarity(case: DatasetCase, response: RagResponse, answer_overlap: float) -> float:
+    """Token-overlap score. This is not embedding similarity."""
+
+    if case.expected_answer:
+        overlap = token_f1(case.expected_answer, response.answer or "")
+        if contains_fact(response.answer or "", case.expected_answer):
+            overlap = max(overlap, 0.9)
+        return overlap
+    return answer_overlap
+
+
+def semantic_similarity(case: DatasetCase, response: RagResponse) -> float | None:
+    """Embedding cosine, or a score the target computed with embeddings.
+
+    Returns None when neither is available. Token overlap is reported separately
+    as lexical_similarity and is never substituted here.
+    """
+
+    for key in ("semantic_similarity", "embedding_similarity", "semantic_score"):
+        provided = _clamp01(response.metadata.get(key))
+        if provided is not None:
+            return provided
+    if not case.expected_answer and not response.answer:
+        return None
+    from evalgate_core.embeddings import embedding_cosine
+
+    return embedding_cosine(case.expected_answer or case.question, response.answer or "")
+
+
 def compute_metrics(case: DatasetCase, response: RagResponse) -> dict[str, float]:
     answer = response.answer or ""
     context_text = response_context_text(response)
@@ -123,8 +228,12 @@ def compute_metrics(case: DatasetCase, response: RagResponse) -> dict[str, float
 
     if case.is_unanswerable:
         refusal_correctness = 1.0 if refusal else 0.0
+        missed_refusal_rate = 0.0 if refusal else 1.0
+        false_refusal_rate = None
     else:
         refusal_correctness = 0.0 if refusal else 1.0
+        false_refusal_rate = 1.0 if refusal else 0.0
+        missed_refusal_rate = None
 
     query_coverage = 0.0
     if query_terms:
@@ -137,17 +246,38 @@ def compute_metrics(case: DatasetCase, response: RagResponse) -> dict[str, float
     else:
         answer_overlap = answer_fact_coverage
     context_support = 1.0 if case.is_unanswerable and refusal else 1.0 - unsupported_ratio
+    source_recall = _source_recall(case.expected_sources, response.sources)
 
-    return {
+    metrics = {
         "answer_presence": 1.0 if answer.strip() else 0.0,
         "answer_fact_coverage": answer_fact_coverage,
         "context_fact_recall": context_fact_recall,
         "answer_overlap": answer_overlap,
+        "answer_token_f1": answer_overlap,
+        "lexical_similarity": lexical_similarity(case, response, answer_overlap),
         "context_support": context_support,
+        "unsupported_claim_rate": unsupported_ratio,
         "query_relevance": query_coverage,
         "refusal_correctness": refusal_correctness,
         "forbidden_phrase_score": _forbidden_score(answer, case.forbidden_phrases),
-        "source_recall": _source_recall(case.expected_sources, response.sources),
+        "source_recall": source_recall,
+        "citation_recall": source_recall,
+        "citation_precision": citation_precision(case, response),
+        "format_valid": format_valid(case, response),
         "latency_ms": response.latency_ms or 0.0,
         "context_count": float(len(response.contexts)),
     }
+    if false_refusal_rate is not None:
+        metrics["false_refusal_rate"] = false_refusal_rate
+    if missed_refusal_rate is not None:
+        metrics["missed_refusal_rate"] = missed_refusal_rate
+    semantic = semantic_similarity(case, response)
+    if semantic is not None:
+        metrics["semantic_similarity"] = semantic
+    if case.expected_answer:
+        expected_normalized = normalize(case.expected_answer)
+        answer_normalized = normalize(answer)
+        metrics["exact_match"] = (
+            1.0 if expected_normalized and expected_normalized == answer_normalized else 0.0
+        )
+    return metrics
