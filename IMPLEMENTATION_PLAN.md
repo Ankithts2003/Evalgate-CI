@@ -58,7 +58,7 @@ This document tracks the work needed to make EvalGate CI credible as a RAG evalu
 - [x] API endpoint `POST /v1/calibrations`.
 - [x] Sample calibration labels for the bundled demo.
 - [x] Calibration notes for sets under 50 labels, same-family judge/target models, and temperature above 0 with fewer than 3 samples.
-- [x] Lexical-judge calibration on 80 demo-RAG outputs produced by `scripts/record_demo_evidence.py`: verdict accuracy 0.975, Cohen's kappa 0.925, correctness MAE 0.074. The labels are script-produced on the demo's own outputs, so the agreement is circular. Relevance is not gated. A hand-labeled kappa is not in this repo.
+- [ ] Hand-labeled calibration. The committed label file is script output on demo RAG answers. Do not quote it as a kappa or as a calibrated judge.
 - [ ] LLM-judge calibration on 50 or more labels. The committed file covers the lexical judge only.
 - [ ] Dashboard surface for calibration reports.
 
@@ -98,14 +98,30 @@ This document tracks the work needed to make EvalGate CI credible as a RAG evalu
 - [x] Calibration guide and sample labels.
 - [x] Cost/usage tracking guide and pricing env vars.
 - [x] Main-branch baseline workflow documentation.
-- [ ] Dedicated external RAG adapter example beyond the bundled demo.
+- [x] Install-from-Git packaging path + reusable workflow / composite action for external repos.
+- [x] Example external-repo workflow under `examples/external-repo-workflow.yml`.
+- [x] Demo pass/fail PR recipe under `examples/demo-prs/` (open after `gh auth login`).
+- [ ] Dedicated LangChain / LlamaIndex adapter (extra; not MVP).
+- [ ] Dashboard screenshots or 60-second GIF at top of README (**manual**).
+
+## 9. Portfolio MVP (stop expanding core; prove the checker on real systems)
+
+Minimum viable public story:
+
+1. **External real RAG repo** (not inside EvalGate-CI) — scaffold lives at sibling `python-docs-rag` (public Python docs target). Needs corpus ingest + 50–100 hand-verified golden questions.
+2. **Retrieval-only sweep table with intervals** — `scripts/measure_retrieval_sweep.py` → `evals/examples/retrieval-sweep.md`. On the short demo corpus cells tie; re-run on the real RAG for resume claims. Do not declare a winner unless CIs separate.
+3. **Passing + failing PRs** with bot comments — use `examples/demo-prs/` answer-step code changes now; repeat later on `python-docs-rag`.
+4. **60s GIF** in this README — still outstanding (record fail → flipped cases → case drill-down).
+
+Extras (after MVP): API model cost-vs-quality chart (local models are $0); LangChain adapter; generation sweep only on top 2–3 retrieval cells at temperature 0; separate judge from models under test.
 
 ## Verification snapshot
 
 - `python -m ruff check .` — clean.
 - `python -m pytest -q` — passing.
 - `python -m compileall` — clean.
-- Demo RAG on the 64-case golden set — fact coverage, context fact recall, source recall, and refusal correctness all 1.000. Gate passes against the pinned baseline.
-- Weak-prompt demo — fact coverage 0.852 to 0.136, cluster-bootstrap 95% interval [0.603, 0.796], gate FAIL. Report in `evals/examples/weak-prompt-regression.md`. Full metric tables are in `evals/examples/sensitivity.md`.
-- Lexical judge calibration on 80 labels — kappa 0.925. Report in `evals/examples/lexical-judge-calibration.md`.
+- Demo RAG on the 88-case golden set — fact coverage 0.852. Tables are in `evals/examples/sensitivity.md`. These are demo RAG numbers.
+- Retrieval-only 3×3 sweep on the demo corpus — all cells tie at source_recall / context_fact_recall 0.858; see `evals/examples/retrieval-sweep.md`. Expected on short docs; not a resume claim until re-run on a real corpus.
+- Weak-prompt demo — fact coverage 0.852 to 0.136, cluster-bootstrap 95% interval [0.603, 0.796], gate FAIL. Report in `evals/examples/weak-prompt-regression.md`.
+- Script labels on demo RAG outputs live in `datasets/calibration/demo-rag-script-labels.yaml`. That file is not a calibration result.
 - Dashboard TypeScript changes are type-checked during `npm run build`/`lint` when run.

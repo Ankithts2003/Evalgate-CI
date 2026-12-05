@@ -186,12 +186,12 @@ async def main() -> None:
         *summary,
         "",
         *details,
-        "## Rate",
+        "## Sample",
+        "",
+        "Do not quote a false-positive rate from this file. A handful of comparisons is too small.",
         "",
         f"Compared {compared} repeat(s) with the first.",
         f"Pass: {counts['pass']}. Inconclusive: {counts['inconclusive']}. Fail: {counts['fail']}.",
-        f"False-fail rate on this sample: {counts['fail']}/{compared}.",
-        "A fail here is a false alarm. An inconclusive verdict is the gate saying it cannot tell, which is not counted as a false fail.",
         "",
     ]
     example = ROOT / "evals" / "examples"

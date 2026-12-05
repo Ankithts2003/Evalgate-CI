@@ -1,0 +1,39 @@
+name: Setup EvalGate CI
+description: Install EvalGate CI from this repo (path) or from GitHub so another project can gate a RAG.
+inputs:
+  source:
+    description: "local (default checkout) or git"
+    required: false
+    default: local
+  git-ref:
+    description: Git ref when source=git (tag, branch, or SHA)
+    required: false
+    default: main
+  python-version:
+    description: Python version
+    required: false
+    default: "3.11"
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: pip
+
+    - name: Install EvalGate CI
+      shell: bash
+      env:
+        SOURCE: ${{ inputs.source }}
+        GIT_REF: ${{ inputs.git-ref }}
+      run: |
+        set -euo pipefail
+        python -m pip install --upgrade pip
+        if [ "$SOURCE" = "git" ]; then
+          python -m pip install "git+https://github.com/Ankithts2003/Evalgate-CI.git@${GIT_REF}"
+        else
+          python -m pip install -e ".[dev]"
+        fi
+        evalgate --help >/dev/null
+        echo "EvalGate CLI is ready."

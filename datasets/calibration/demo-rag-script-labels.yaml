@@ -12,7 +12,7 @@ notes:
   sentences found in retrieved context. Relevance is question-term overlap.
 - Sixteen answerable outputs were replaced with a non-answer so the negative class
   is real.
-- This calibrates the lexical judge. It does not transfer to an LLM judge.
+- Script labels on demo RAG outputs. This is not a human calibration and does not transfer to an LLM judge.
 labels:
 - id: onboarding-security-training-deadline
   question: How soon must new employees complete security training?

@@ -34,12 +34,14 @@ embeddings = [
 [project.scripts]
 evalgate = "evalgate_cli.main:main"
 demo-rag = "evalgate_demo.app:run"
+company-rag = "company_rag.app:run"
 
 [tool.setuptools.packages.find]
-include = ["evalgate_*"]
+include = ["evalgate_*", "company_rag"]
 
 [tool.setuptools.package-data]
 evalgate_demo = ["data/*.yaml"]
+company_rag = ["data/*.yaml"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

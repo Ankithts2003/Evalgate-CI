@@ -8,6 +8,8 @@ on:
       - "config/**"
       - "evals/baselines/**"
       - ".github/workflows/evalgate-ci.yml"
+      - ".github/workflows/reusable-evalgate.yml"
+      - ".github/actions/**"
       - "pyproject.toml"
       - "Dockerfile"
       - "docker-compose.yml"
@@ -19,6 +21,8 @@ on:
       - "config/**"
       - "evals/baselines/**"
       - ".github/workflows/evalgate-ci.yml"
+      - ".github/workflows/reusable-evalgate.yml"
+      - ".github/actions/**"
       - "pyproject.toml"
 
 permissions:

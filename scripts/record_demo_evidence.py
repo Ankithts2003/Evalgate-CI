@@ -181,11 +181,11 @@ def main() -> None:
             "Scores are rubric labels on live demo-RAG answers, not copies of the judge.",
             "Correctness is exact fact-substring coverage. Faithfulness is the share of answer sentences found in retrieved context. Relevance is question-term overlap.",
             "Sixteen answerable outputs were replaced with a non-answer so the negative class is real.",
-            "This calibrates the lexical judge. It does not transfer to an LLM judge.",
+            "Script labels on demo RAG outputs. This is not a human calibration and does not transfer to an LLM judge.",
         ],
         "labels": labels,
     }
-    labels_path = ROOT / "datasets" / "calibration" / "demo-rag-human-labels.yaml"
+    labels_path = ROOT / "datasets" / "calibration" / "demo-rag-script-labels.yaml"
     labels_path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
     report = calibrate(CalibrationDataset.model_validate(payload))
     report_path = example_dir / "lexical-judge-calibration.json"

@@ -1,0 +1,62 @@
+# Copy this into another repository as .github/workflows/evalgate.yml
+# after that repo has its own RAG, golden dataset, baseline, and policy.
+#
+# Installs EvalGate CI from GitHub (no need to vendor the checker).
+
+name: evalgate-external
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  start-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install this repo + EvalGate CI
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install "git+https://github.com/Ankithts2003/Evalgate-CI.git@main"
+
+      - name: Start RAG under test
+        run: |
+          # Replace with your entrypoint, e.g. uvicorn app:app --port 8001
+          python -m your_rag_package --host 127.0.0.1 --port 8001 > rag.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8001/health && exit 0
+            sleep 1
+          done
+          cat rag.log
+          exit 1
+
+      - name: Evaluate with EvalGate
+        run: |
+          evalgate evaluate \
+            --dataset datasets/golden/golden-qa.yaml \
+            --target-url http://127.0.0.1:8001 \
+            --baseline evals/baselines/golden-qa.json \
+            --policy config/policy.yaml \
+            --gate \
+            --output evals/results/pr-evaluation.json
+
+  # Or call the reusable workflow after the RAG is already up on a service URL:
+  # gate:
+  #   uses: Ankithts2003/Evalgate-CI/.github/workflows/reusable-evalgate.yml@main
+  #   with:
+  #     target-url: http://127.0.0.1:8001
+  #     dataset-path: datasets/golden/golden-qa.yaml
+  #     baseline-path: evals/baselines/golden-qa.json
+  #     policy-path: config/policy.yaml

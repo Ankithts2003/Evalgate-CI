@@ -34,7 +34,7 @@ const SCREENS: Array<[Screen, string]> = [
   ["diff", "Diff"],
   ["case", "Cases"],
   ["trends", "Trends"],
-  ["calibration", "Calibration"],
+  ["calibration", "Labels"],
   ["cost", "Cost"],
 ];
 
@@ -516,7 +516,7 @@ export default function Dashboard() {
                   onLoad={() => {
                     setLoadingCalibration(true);
                     setCalibrationError("");
-                    loadCalibration("calibration/demo-rag-human-labels.yaml")
+                    loadCalibration("calibration/demo-rag-script-labels.yaml")
                       .then(setCalibration)
                       .catch((err: unknown) => setCalibrationError(err instanceof Error ? err.message : "Calibration failed"))
                       .finally(() => setLoadingCalibration(false));
@@ -562,19 +562,18 @@ function CalibrationPanel({
   return (
     <Card>
       <SectionHeader
-        title="Judge calibration"
-        hint="Lexical judge versus rubric labels written by scripts/record_demo_evidence.py. This is not an OpenAI-judge study."
+        title="Script label check"
+        hint="Labels written by a script on demo RAG outputs. Not a human calibration. Do not quote a kappa from this page."
         actions={<button onClick={onLoad} disabled={loading}>{loading ? "Loading…" : "Load labels"}</button>}
       />
       {error && <p className="error">{error}</p>}
       {!report && !error && (
-        <EmptyState title="No calibration loaded" hint="Load the demo-RAG label file to see agreement, kappa, and disagreements." />
+        <EmptyState title="No label file loaded" hint="The bundled file is script output on the demo RAG. It is not a calibration result." />
       )}
       {report && (
         <div className="grid" style={{ gap: 12 }}>
           <p style={{ margin: 0 }}>
-            {report.n_labels} labels. Verdict accuracy {report.verdict_agreement ? report.verdict_agreement.accuracy.toFixed(3) : "—"}.
-            Cohen&apos;s kappa {report.verdict_agreement?.cohens_kappa == null ? "—" : report.verdict_agreement.cohens_kappa.toFixed(3)}.
+            {report.n_labels} script labels on the demo RAG. Agreement figures below are not a calibration result.
           </p>
           <div className="table-wrap">
             <table>

@@ -1,0 +1,508 @@
+company: Northstar Technologies
+description: >
+  Multi-department knowledge base for EvalGate testing. Keeps golden-qa source
+  ids and facts, plus noisy overlapping policies across People, Finance, Legal,
+  Security, Engineering, Sales, IT, and Facilities.
+documents:
+  # --- Golden-compatible People Ops / Workplace / Finance / Security / Legal ---
+  - id: onboarding-handbook
+    metadata:
+      title: Employee Onboarding Handbook
+      department: people-ops
+      owner: people-ops
+      status: current
+      region: global
+    text: |
+      Northstar Technologies onboarding is owned by People Operations with IT and Security partners.
+      New employees must complete security training within five days of starting work.
+      The onboarding buddy schedules a kickoff meeting during the employee's first week.
+      Laptop and badge requests should be submitted before the start date.
+      Managers confirm role goals by day ten and introduce the new hire to the squad channel.
+      Temporary contractor onboarding uses a shorter checklist and does not replace this handbook.
+
+  - id: pto-policy
+    metadata:
+      title: Paid Time Off Policy
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Paid time off requests require manager approval at least ten business days in advance.
+      Unused vacation time rolls over up to five days into the next calendar year.
+      Sick leave is tracked separately and does not require advance approval.
+      Blackout periods around company-wide launches may delay discretionary PTO.
+      Local statutory leave rules override this policy when local law is stricter.
+
+  - id: expense-policy
+    metadata:
+      title: Expense Reimbursement Policy
+      department: finance
+      owner: finance
+      status: current
+    text: |
+      Expense reports over $500 require receipts and finance approval.
+      Reports must be submitted within thirty days of the purchase date.
+      Mileage reimbursement follows the current IRS standard rate.
+      Team dinners under 75 dollars per person can be coded to team building.
+      Personal purchases mixed into a business receipt must be split before submission.
+
+  - id: remote-work-policy
+    metadata:
+      title: Remote and Hybrid Work Policy
+      department: workplace
+      owner: workplace
+      status: current
+    text: |
+      Hybrid employees must be in the office Tuesday through Thursday each week.
+      The annual home office stipend is $500 for approved equipment and internet upgrades.
+      Fully remote employees attend quarterly planning weeks in person.
+      Managers may approve one remote Friday per month for hybrid staff after OKRs are green.
+      Desk hoteling uses the workplace app; desks are released after four idle hours.
+
+  - id: security-baseline
+    metadata:
+      title: Security Baseline
+      department: security
+      owner: security
+      status: current
+    text: |
+      Production credentials must never be stored in source control.
+      Access reviews happen quarterly and former employees lose access within one business day.
+      Security incidents must be reported through the incident response channel within one hour.
+      Secrets rotate every ninety days or immediately after suspected exposure.
+      Production SSH requires temporary just-in-time certificates issued by the PAM broker.
+
+  - id: benefits-guide
+    metadata:
+      title: Benefits Guide
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Medical coverage begins on the first day of the month after the hire date.
+      The 401k employer match is 4 percent of eligible pay.
+      Dental coverage and vision coverage are optional employee elections.
+      Basic life insurance equal to one times base pay is provided at no employee cost.
+      Open enrollment runs each November with changes effective January first.
+
+  - id: travel-policy
+    metadata:
+      title: Travel Policy
+      department: finance
+      owner: finance
+      status: current
+    text: |
+      Employees must book business trips through the corporate travel portal.
+      The domestic per diem is 75 dollars.
+      International travel requires vice president approval before tickets are purchased.
+      Rideshare receipts are required for airport trips over 40 dollars.
+      Economy class is default for flights under six hours; premium economy needs director approval.
+
+  - id: device-policy
+    metadata:
+      title: Device Policy
+      department: security
+      owner: security
+      status: current
+    text: |
+      Company laptops must use full disk encryption.
+      A lost or stolen laptop must be reported within four hours.
+      Personal usb storage is prohibited on production systems.
+      Mobile devices that access company email must enroll in the device management profile.
+      Jailbroken or rooted phones are blocked from corporate mail and chat.
+
+  - id: leave-policy
+    metadata:
+      title: Leave Policy
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Primary parental leave is sixteen weeks at full pay.
+      Bereavement leave is five paid days for an immediate family member.
+      Jury duty is paid and does not consume vacation time.
+      Sabbatical eligibility begins after seven years of continuous service.
+      Medical leave beyond twelve weeks is coordinated with the benefits administrator.
+
+  - id: performance-policy
+    metadata:
+      title: Performance Policy
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Performance reviews are completed twice each year.
+      Promotion packets are due in March and September.
+      Peer feedback is required before a promotion decision.
+      Performance improvement plans last sixty days and include weekly manager check ins.
+      Calibration meetings align ratings across departments before letters are sent.
+
+  - id: contractor-policy
+    metadata:
+      title: Contractor Policy
+      department: security
+      owner: security
+      status: current
+    text: |
+      Contractors cannot approve production deploys.
+      Contractor system access expires after ninety days unless the sponsor renews it.
+      Contractors connect through the vendor vpn.
+      Contractors must not receive customer data exports by email.
+      Sponsors log contractor start and end dates in the vendor register within one day.
+
+  - id: retention-policy
+    metadata:
+      title: Data Retention Policy
+      department: legal
+      owner: legal
+      status: current
+    text: |
+      Customer support tickets are retained for three years.
+      Access logs are retained for one year.
+      Personal data deletion requests are completed within thirty days.
+      Disaster recovery backup snapshots are kept for fourteen days.
+      Legal holds suspend deletion until counsel releases the hold.
+
+  - id: workplace-safety
+    metadata:
+      title: Workplace Safety
+      department: workplace
+      owner: workplace
+      status: current
+    text: |
+      Visitors must sign in at reception and wear a visitor badge.
+      Ergonomic assessments are available on request through the workplace team.
+      Emergency evacuation drills happen twice each year.
+      First aid kits are located on every floor near the elevators.
+      After-hours badge access requires manager approval in the workplace portal.
+
+  - id: conduct-policy
+    metadata:
+      title: Code of Conduct
+      department: legal
+      owner: legal
+      status: current
+    text: |
+      Gifts worth more than 50 dollars must be declined or returned.
+      Harassment reports are submitted to the ethics hotline.
+      Conflicts of interest are disclosed annually to the legal team.
+      Retaliation against a person who files a report is prohibited.
+      Speak-up reports can be anonymous unless local law requires identity disclosure.
+
+  - id: hiring-policy
+    metadata:
+      title: Hiring Policy
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Open roles are posted internally for five business days before external recruiting starts.
+      Interview panels include at least one interviewer from outside the hiring team.
+      Reference checks are required before a verbal offer.
+      Written offer letters expire after seven calendar days.
+      Relocation support requires director approval and a signed repayment agreement.
+
+  - id: benefits-draft
+    metadata:
+      title: Unpublished Benefits Draft
+      department: people-ops
+      owner: people-ops
+      status: draft
+    text: |
+      A draft proposal would raise the home office stipend to $1200.
+      The draft is not approved and does not replace the remote work policy.
+      The draft also suggests parental leave of twenty weeks, which is not in effect.
+      Do not quote the draft amounts as current policy.
+
+  # --- Extra company complexity / distractors ---
+  - id: engineering-oncall
+    metadata:
+      title: Engineering On-Call Handbook
+      department: engineering
+      owner: engineering
+      status: current
+    text: |
+      Primary on-call engineers acknowledge pages within fifteen minutes.
+      Severity one incidents require an incident commander within ten minutes.
+      Postmortems are due within five business days of incident resolution.
+      On-call stipends are paid monthly through payroll and are separate from the home office stipend.
+      Runbooks live in the engineering wiki and must be linked from the pager policy.
+
+  - id: eng-change-management
+    metadata:
+      title: Production Change Management
+      department: engineering
+      owner: engineering
+      status: current
+    text: |
+      Production changes require a pull request, two approvals, and a tracked change ticket.
+      Friday freezes begin at noon local time unless a severity one hotfix is approved.
+      Feature flags default to off in production and roll out by cohort.
+      Database migrations over ten minutes need a rollback plan reviewed by a staff engineer.
+      Contractors cannot approve production deploys; employee approvers remain accountable.
+
+  - id: eng-sla-guide
+    metadata:
+      title: Customer Platform SLA Guide
+      department: engineering
+      owner: engineering
+      status: current
+    text: |
+      Platform availability target is 99.9 percent measured monthly.
+      Planned maintenance windows are announced seventy-two hours in advance.
+      Customer-facing status updates publish within thirty minutes of a severity one start.
+      Credits for SLA breaches follow the order form and are calculated by finance.
+
+  - id: it-access-requests
+    metadata:
+      title: IT Access Request Playbook
+      department: it
+      owner: it
+      status: current
+    text: |
+      Standard SaaS access is provisioned within one business day of manager approval.
+      Privileged admin roles require a security review and expire after thirty days.
+      Terminated employees lose SSO access within one business day, matching the security baseline.
+      Laptop and badge requests should still be submitted before the start date through People Ops.
+      Guest wifi passwords rotate weekly and are posted only at reception.
+
+  - id: it-software-catalog
+    metadata:
+      title: Approved Software Catalog
+      department: it
+      owner: it
+      status: current
+    text: |
+      Only catalog applications may store customer data.
+      Shadow IT tools require a security exception ticket before purchase.
+      Browser extensions that read page content are blocked by default.
+      Personal chatgpt accounts must not receive confidential source code.
+
+  - id: sales-discount-policy
+    metadata:
+      title: Sales Discount Authority Matrix
+      department: sales
+      owner: sales
+      status: current
+    text: |
+      Account executives may discount up to ten percent without approval.
+      Discounts between eleven and twenty percent need regional sales director approval.
+      Discounts above twenty percent require CRO and finance dual approval.
+      Nonstandard payment terms longer than net sixty need treasury review.
+      Gift cards for prospects follow the code of conduct fifty dollar gift limit.
+
+  - id: sales-crm-hygiene
+    metadata:
+      title: CRM Hygiene Standard
+      department: sales
+      owner: sales
+      status: current
+    text: |
+      Opportunities must have a next step date within fourteen days.
+      Stale opportunities older than ninety days without activity are closed lost.
+      Customer contacts require a business email; personal gmail is discouraged.
+      Forecast categories update every Monday by noon local time.
+
+  - id: finance-procurement
+    metadata:
+      title: Procurement and Vendor Onboarding
+      department: finance
+      owner: finance
+      status: current
+    text: |
+      Purchases over 5000 dollars require a purchase order before the vendor invoice.
+      New vendors complete security and legal questionnaires before payment setup.
+      Software renewals are reviewed sixty days before the renewal date.
+      Expense reports over $500 still require receipts and finance approval under the expense policy.
+      Preferred vendors are listed in the procurement catalog and should be used first.
+
+  - id: finance-card-policy
+    metadata:
+      title: Corporate Card Policy
+      department: finance
+      owner: finance
+      status: current
+    text: |
+      Corporate cards are issued to directors and above by default.
+      Cardholders reconcile transactions within fourteen days.
+      Cash advances are not allowed on corporate cards.
+      Split transactions to avoid the five hundred dollar receipt threshold are prohibited.
+
+  - id: legal-nda-playbook
+    metadata:
+      title: NDA and Contract Playbook
+      department: legal
+      owner: legal
+      status: current
+    text: |
+      Mutual NDAs use the standard template unless counsel approves edits.
+      Customer MSAs above 250000 ARR require legal review before signature.
+      Click-through terms for internal tools are approved by legal annually protection.
+      Personal data deletion requests are completed within thirty days per retention policy.
+
+  - id: legal-privacy-notice
+    metadata:
+      title: Internal Privacy Handling Guide
+      department: legal
+      owner: legal
+      status: current
+    text: |
+      Employee personal data access is limited to people with a job need.
+      Cross-border transfers use approved contractual clauses.
+      Marketing lists exclude employees who opted out of nonessential mail.
+      Access logs for privacy investigations are retained for one year.
+
+  - id: security-phishing
+    metadata:
+      title: Phishing Response Runbook
+      department: security
+      owner: security
+      status: current
+    text: |
+      Suspected phishing is reported with the report phishing button within one hour.
+      Compromised accounts are reset and sessions revoked immediately.
+      Security incidents must be reported through the incident response channel within one hour.
+      Quarterly phishing simulations are mandatory for all employees with email access.
+
+  - id: security-cloud-baseline
+    metadata:
+      title: Cloud Security Baseline
+      department: security
+      owner: security
+      status: current
+    text: |
+      Public S3 buckets are blocked by organization policy.
+      Production credentials must never be stored in source control.
+      Cloud admin roles require MFA hardware keys.
+      Vulnerability scan findings rated critical are patched within seven days.
+
+  - id: facilities-badge-access
+    metadata:
+      title: Badge and Building Access
+      department: facilities
+      owner: workplace
+      status: current
+    text: |
+      Visitors must sign in at reception and wear a visitor badge.
+      Lost badges are deactivated within thirty minutes of a report.
+      Contractors receive time-boxed badges that expire with their access window.
+      Loading dock deliveries after 6pm need facilities escort.
+
+  - id: facilities-office-norms
+    metadata:
+      title: Office Norms and Desk Booking
+      department: facilities
+      owner: workplace
+      status: current
+    text: |
+      Hybrid employees must be in the office Tuesday through Thursday each week.
+      Quiet rooms are bookable in thirty minute slots.
+      Microwaves are cleaned daily by facilities staff.
+      Bicycles park in the garage racks and not in lobby atriums.
+
+  - id: people-referral-bonus
+    metadata:
+      title: Employee Referral Program
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Successful referrals pay a 2500 dollar bonus after the new hire completes ninety days.
+      Hiring managers cannot refer candidates into their own team.
+      Intern referrals use a reduced 500 dollar bonus.
+      Open roles are still posted internally for five business days before external recruiting starts.
+
+  - id: people-remote-stipend-faq
+    metadata:
+      title: Home Office Stipend FAQ
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      The annual home office stipend is $500 for approved equipment and internet upgrades.
+      Eligible receipts include monitors, chairs, and ISP upgrade fees.
+      The stipend resets each January and does not roll over.
+      A draft proposal would raise the home office stipend to $1200 but that draft is not approved.
+
+  - id: people-parental-faq
+    metadata:
+      title: Parental Leave FAQ
+      department: people-ops
+      owner: people-ops
+      status: current
+    text: |
+      Primary parental leave is sixteen weeks at full pay.
+      Secondary caregivers receive six weeks at full pay.
+      Leave can start two weeks before the expected arrival date with manager notice.
+      Benefits continue during approved parental leave.
+
+  - id: deprecated-travel-2019
+    metadata:
+      title: Legacy Travel Memo 2019
+      department: finance
+      owner: finance
+      status: deprecated
+    text: |
+      Deprecated memo: domestic per diem used to be 55 dollars.
+      Deprecated memo: international travel only needed director approval.
+      This memo is superseded by the current travel policy and must not be followed.
+
+  - id: sales-enablement-remote
+    metadata:
+      title: Sales Enablement Remote Selling Notes
+      department: sales
+      owner: sales
+      status: current
+    text: |
+      Field reps may work remotely Monday and Friday when not traveling.
+      This sales note does not override the company remote and hybrid work policy for other roles.
+      Demo environments must use scrubbed data only.
+      Customer recordings require consent language in the meeting invite.
+
+  - id: eng-data-export
+    metadata:
+      title: Customer Data Export Controls
+      department: engineering
+      owner: engineering
+      status: current
+    text: |
+      Customer data exports require a ticket and customer admin confirmation.
+      Contractors must not receive customer data exports by email.
+      Exports larger than five gigabytes use the secure transfer service.
+      Export audit events are retained with access logs for one year.
+
+  - id: it-password-standard
+    metadata:
+      title: Password and Passkey Standard
+      department: it
+      owner: it
+      status: current
+    text: |
+      Passwords are at least fourteen characters when passkeys are unavailable.
+      Passkeys are preferred for SSO and privileged apps.
+      Password reuse across personal and work accounts is prohibited.
+      Shared inbox passwords are banned; use group permissions instead.
+
+  - id: legal-records-schedule
+    metadata:
+      title: Records Retention Schedule Addendum
+      department: legal
+      owner: legal
+      status: current
+    text: |
+      Customer support tickets are retained for three years.
+      Contract files are retained for seven years after termination.
+      Recruiting notes for unhired candidates are deleted after one year.
+      Disaster recovery backup snapshots are kept for fourteen days unless a legal hold applies.
+
+  - id: workplace-ergonomics
+    metadata:
+      title: Ergonomics and Wellbeing
+      department: workplace
+      owner: workplace
+      status: current
+    text: |
+      Ergonomic assessments are available on request through the workplace team.
+      Standing desk converters can be purchased with the annual home office stipend.
+      Wellness webinars run monthly and are optional.
+      First aid kits are located on every floor near the elevators.

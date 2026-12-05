@@ -2,6 +2,22 @@
 
 EvalGate CI is a modular regression-testing toolkit for RAG applications. It runs a curated golden dataset against any HTTP RAG endpoint, computes deterministic retrieval/answer metrics, optionally adds an LLM judge and rubric scoring, persists run history with dataset hashes and token/cost telemetry, and gates changes through absolute thresholds plus baseline regression limits.
 
+Every score in this repository is from the bundled demo RAG, an extractive app in this repo. There are no production-RAG results here.
+
+**Portfolio direction:** keep this repo as the checker. Put a real public-docs RAG in a **separate** repository (see sibling scaffold `python-docs-rag`), install EvalGate from Git in that repo’s Actions, and treat resume claims as coming from retrieval tables / PR bot comments — not from more core features.
+
+### Use EvalGate from another repo
+
+```bash
+pip install "git+https://github.com/Ankithts2003/Evalgate-CI.git@main"
+```
+
+- Reusable workflow: `.github/workflows/reusable-evalgate.yml`
+- Composite setup action: `.github/actions/setup-evalgate`
+- Copy-paste starter: `examples/external-repo-workflow.yml`
+- Demo PASS/FAIL PR recipes (answer-step code changes): `examples/demo-prs/`
+- Retrieval-only chunk × top-k sweep (no LLM): `python scripts/measure_retrieval_sweep.py` → `evals/examples/retrieval-sweep.md`
+
 ## Architecture
 
 ```text
@@ -37,6 +53,26 @@ python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e .[dev]
 ```
+
+### Windows commands (no Python typing)
+
+After the venv install above, open CMD in the repo root and run:
+
+```bat
+start-company-rag.cmd
+check-rag.cmd http://127.0.0.1:8002
+stop-services.cmd
+```
+
+| Command | Meaning |
+|---------|---------|
+| `start-demo-rag.cmd` | Small practice RAG on port `8001` |
+| `start-company-rag.cmd` | Larger company practice RAG on port `8002` |
+| `check-rag.cmd <url>` | Score that RAG → PASS/FAIL + `evals\results\check-rag.md` |
+| `stop-services.cmd` | Stop local RAG/API/dashboard ports |
+| `start-api.cmd` / `start-dashboard.cmd` | Optional UI stack |
+
+`EvalGate.cmd` only prints this help. `.cmd` files are Windows scripts that wrap the tool so end users do not need Python commands.
 
 If the `evalgate` console script is unavailable on your shell, use `python -m evalgate_cli` with the same arguments.
 
@@ -241,7 +277,7 @@ evalgate calibrate \
 
 Reports include MAE, RMSE, within-tolerance rate, rounded agreement, Pearson/Spearman correlation, verdict accuracy, and Cohen's kappa. Sets under 50 labels, a shared judge/target model family, and temperature above 0 with fewer than 3 samples are called out in the report notes.
 
-`datasets/calibration/demo-rag-human-labels.yaml` was produced by `scripts/record_demo_evidence.py` from the bundled demo, using a rubric the script applies. The labels were not written by a person, and the judge being scored is the lexical judge, so the agreement is circular. On that file verdict accuracy is 0.975 and Cohen's kappa is 0.925. Correctness MAE is 0.074. Relevance MAE is 0.379, so `judge_relevance` is not a gated metric. There is no hand-labeled set in this repo, and the OpenAI judge has not been calibrated. Quote the 0.925 only as a script-against-script figure.
+`datasets/calibration/demo-rag-script-labels.yaml` was written by `scripts/record_demo_evidence.py` on the demo RAG's own outputs. Those are script labels, and they are not a calibration result. Do not quote a kappa or call the judge calibrated from that file. `judge_relevance` is not gated. A hand-labeled set of about 50 outputs, and an OpenAI-judge comparison against it, are still to do.
 
 ## Cost and usage tracking
 
@@ -358,7 +394,7 @@ Refusal correctness at 0.818 mixes two different failures. The false-refusal rat
 
 Five identical repeats of this deterministic demo all score 0.852 and the gate passes. That does not estimate a stochastic false-positive rate.
 
-A separate A/A uses the same BM25 retriever with Ollama `llama3.1` at temperature 0.7 as the answer step. Four runs, regression allowances only, each later run gated against the first. Fact coverage on the reference run is 0.739. The three comparisons produced zero fails and three inconclusive verdicts: twice the fact-coverage interval contained the 0.08 allowance (one interval was −0.024 to 0.128), and once the forbidden-phrase interval contained its 0.06 allowance. Zero fails in three trials has a 95% Clopper-Pearson upper bound of about 0.63. That sample does not establish a low false-fail rate. About 20 comparisons with zero fails would put the bound near 0.14. Those repeats were not run. Detail is in `evals/examples/stochastic-aa.md`. Absolute floors were left off, because those floors are tuned to the extractive demo and would measure a weaker generator rather than a false alarm.
+A stochastic false-positive rate is not reported. An Ollama `llama3.1` run at temperature 0.7, on the same BM25 retriever, was too small a sample to quote. The log is in `evals/examples/stochastic-aa.md`. Absolute floors were left off on that run, because those floors are tuned to the extractive demo.
 
 Top-k 5 to 3, and turning the reranker off, match the baseline on all nine gated metrics. The intervals are 0.000 to 0.000 and the verdict on each regression check is pass.
 

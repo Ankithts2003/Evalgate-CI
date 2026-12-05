@@ -1,0 +1,144 @@
+name: reusable-evalgate
+
+# Call from another repository after that repo starts its own RAG:
+#
+# jobs:
+#   gate:
+#     uses: Ankithts2003/Evalgate-CI/.github/workflows/reusable-evalgate.yml@main
+#     with:
+#       target-url: http://127.0.0.1:8001
+#       dataset-path: datasets/golden/golden-qa.yaml
+#       baseline-path: evals/baselines/golden-qa.json
+#       policy-path: config/policy.yaml
+#     secrets: inherit
+
+on:
+  workflow_call:
+    inputs:
+      target-url:
+        description: Base URL of the RAG under test (must expose POST /query)
+        required: true
+        type: string
+      dataset-path:
+        description: Golden dataset path inside the caller repo
+        required: true
+        type: string
+      baseline-path:
+        description: Baseline EvaluationResult JSON path inside the caller repo
+        required: true
+        type: string
+      policy-path:
+        description: Gate policy YAML path inside the caller repo
+        required: true
+        type: string
+      evalgate-ref:
+        description: EvalGate-CI git ref to install
+        required: false
+        type: string
+        default: main
+      concurrency:
+        description: Eval concurrency
+        required: false
+        type: number
+        default: 4
+      output-path:
+        description: Where to write the evaluation JSON in the caller workspace
+        required: false
+        type: string
+        default: evals/results/pr-evaluation.json
+      python-version:
+        required: false
+        type: string
+        default: "3.11"
+    secrets:
+      OPENAI_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out caller repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+
+      - name: Install EvalGate CI from GitHub
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "git+https://github.com/Ankithts2003/Evalgate-CI.git@${{ inputs.evalgate-ref }}"
+
+      - name: Run golden evaluation gate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          mkdir -p "$(dirname "${{ inputs.output-path }}")"
+          evalgate evaluate \
+            --dataset "${{ inputs.dataset-path }}" \
+            --target-url "${{ inputs.target-url }}" \
+            --baseline "${{ inputs.baseline-path }}" \
+            --policy "${{ inputs.policy-path }}" \
+            --gate \
+            --concurrency ${{ inputs.concurrency }} \
+            --output "${{ inputs.output-path }}"
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evalgate-report
+          path: |
+            ${{ inputs.output-path }}
+            ${{ inputs.output-path }}.md
+          if-no-files-found: warn
+
+      - name: Comment PR with report summary
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- evalgate-ci-report -->';
+            const outputPath = '${{ inputs.output-path }}';
+            const mdPath = outputPath.replace(/\.json$/i, '.md');
+            let body = marker + '\n## EvalGate CI\n\n';
+            try {
+              body += fs.readFileSync(mdPath, 'utf8');
+            } catch (error) {
+              try {
+                body += 'JSON report present; markdown missing.\n\n```\n'
+                  + fs.readFileSync(outputPath, 'utf8').slice(0, 4000)
+                  + '\n```';
+              } catch (inner) {
+                body += 'Evaluation report was not produced. Check the workflow logs and artifacts.';
+              }
+            }
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(comment => comment.body && comment.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
